@@ -27,3 +27,7 @@ Java **21** is the application standard, recorded in [.java-version](.java-versi
 - [Contributing and stacked merge order](CONTRIBUTING.md), [security policy](SECURITY.md) and [agent instructions/skills](AGENTS.md).
 
 Chapter 00.3/00.4 documents are authored proposals pending human review and merge. Standards and skill files do not imply implemented application features, tests or CI.
+
+Chapter 00.4.1 adds [fourteen actionable agent workflows](docs/AGENT_SKILLS.md) and
+[documentation validation tooling](tools/docs/README.md). Its tooling tests validate
+documents/skills only; application features and application CI remain planned.

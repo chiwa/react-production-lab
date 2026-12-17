@@ -1,0 +1,162 @@
+[
+  {
+    "path": ".idea/misc.xml",
+    "ignored": true
+  },
+  {
+    "path": ".vscode/settings.json",
+    "ignored": true
+  },
+  {
+    "path": "backend/target/app.jar",
+    "ignored": true
+  },
+  {
+    "path": "frontend/node_modules/react/index.js",
+    "ignored": true
+  },
+  {
+    "path": "frontend/dist/index.html",
+    "ignored": true
+  },
+  {
+    "path": "backend/build/classes/Main.class",
+    "ignored": true
+  },
+  {
+    "path": ".env",
+    "ignored": true
+  },
+  {
+    "path": ".env.production",
+    "ignored": true
+  },
+  {
+    "path": "backend/.env.local",
+    "ignored": true
+  },
+  {
+    "path": "infrastructure/keycloak.env",
+    "ignored": true
+  },
+  {
+    "path": "infrastructure/keycloak.env.production",
+    "ignored": true
+  },
+  {
+    "path": "secrets/test.txt",
+    "ignored": true
+  },
+  {
+    "path": "keys/signing.key",
+    "ignored": true
+  },
+  {
+    "path": "logs/backend.log",
+    "ignored": true
+  },
+  {
+    "path": "backend/hs_err_pid123",
+    "ignored": true
+  },
+  {
+    "path": "tests/robot/results/reports/output.xml",
+    "ignored": true
+  },
+  {
+    "path": "tests/robot/api/output.xml",
+    "ignored": true
+  },
+  {
+    "path": "frontend/coverage/lcov.info",
+    "ignored": true
+  },
+  {
+    "path": "infrastructure/volumes/pg/version",
+    "ignored": true
+  },
+  {
+    "path": "tests/test-results/result.xml",
+    "ignored": true
+  },
+  {
+    "path": ".java-version",
+    "ignored": false
+  },
+  {
+    "path": ".gitignore",
+    "ignored": false
+  },
+  {
+    "path": "AGENTS.md",
+    "ignored": false
+  },
+  {
+    "path": ".agents/skills/react-development/SKILL.md",
+    "ignored": false
+  },
+  {
+    "path": ".github/pull_request_template.md",
+    "ignored": false
+  },
+  {
+    "path": ".mvn/wrapper/maven-wrapper.jar",
+    "ignored": false
+  },
+  {
+    "path": "backend/.mvn/wrapper/maven-wrapper.jar",
+    "ignored": false
+  },
+  {
+    "path": "backend/mvnw",
+    "ignored": false
+  },
+  {
+    "path": "frontend/package-lock.json",
+    "ignored": false
+  },
+  {
+    "path": "frontend/pnpm-lock.yaml",
+    "ignored": false
+  },
+  {
+    "path": "tests/robot/api/products.robot",
+    "ignored": false
+  },
+  {
+    "path": "tests/robot/browser/notifications.robot",
+    "ignored": false
+  },
+  {
+    "path": "tests/fixtures/products.csv",
+    "ignored": false
+  },
+  {
+    "path": "tests/robot/resources/users.resource",
+    "ignored": false
+  },
+  {
+    "path": ".env.example",
+    "ignored": false
+  },
+  {
+    "path": "backend/.env.test.example",
+    "ignored": false
+  },
+  {
+    "path": "infrastructure/keycloak.env.example",
+    "ignored": false
+  },
+  {
+    "path": ".env.template",
+    "ignored": false
+  },
+  {
+    "path": "tools/docs/validate.py",
+    "ignored": false
+  },
+  {
+    "path": "tools/docs/package-lock.json",
+    "ignored": false
+  }
+]

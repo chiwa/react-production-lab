@@ -1,35 +1,45 @@
 ---
 name: system-design
-description: Design or review module boundaries, transport and data flows, architecture trade-offs and ADRs.
+description: Produce architecture decisions, ADRs and trust/data flow designs with explicit alternatives and failure semantics. Use for cross-module decisions; skip routine implementation inside settled boundaries.
+metadata:
+  version: "2.0"
 ---
 
 # System Design
 
-## Responsibilities
+## When to use
 
-Translate requirements into reviewable boundaries and failure semantics, separating target design, accepted decision and measured implementation.
+Use for new boundaries, transport/data ownership changes or material unresolved trade-offs. Do not use as primary for an ordinary feature within an accepted contract.
 
-## Applicable standards
+## Composition
 
-Read [AGENTS](../../../AGENTS.md), [engineering standards](../../../docs/ENGINEERING_STANDARDS.md), and [system architecture](../../../docs/architecture/SYSTEM_ARCHITECTURE.md), [security architecture](../../../docs/architecture/SECURITY_ARCHITECTURE.md), [UI design](../../../docs/architecture/UI_DESIGN.md), [feature matrix](../../../docs/FEATURE_MATRIX.md). Trace Affected FR-01–20 and NFR-01–10 as applicable. Referenced root files such as CONTRIBUTING.md and SECURITY.md resolve from the repository root.
+Primary for design decisions. Add only the domain skill affected: `database-design` for storage, `event-driven-architecture` for events, `security-review` for trust/identity or `observability-performance` for capacity assumptions.
 
-## Implementation guidance
+## Minimal context
 
-- Identify actors, owned modules/data, trust boundaries, requirement IDs and non-goals. Preserve the modular monolith unless an ADR justifies a change.
-- Diagram REST/SSE/WSS, backend-to-Keycloak discovery/JWKS, storage, outbox/Kafka and Redis. Label planned components and operational traffic.
-- For each flow specify transaction/durability boundaries, authorization at access/delivery, retry/dedupe, overload and recovery after network/process loss.
-- Compare meaningful alternatives for material decisions, with benefit, cost, reconsideration trigger and unresolved dependency. Record status/security/data consequences in ADRs.
-- Assign observable acceptance examples and owning chapters, updating traceability without implying human approval.
+Read the affected requirements and existing ADRs plus the relevant [system section](../../../docs/architecture/SYSTEM_ARCHITECTURE.md), not every architecture document. Use [ADR template](assets/adr-template.md) when recording a material choice. IDs: affected FR/NFR; NFR-06.
 
-## Prohibited practices
+## Workflow
 
-No diagram-only security assurance, unsupported exact compatibility, invented load results, exactly-once DB-to-browser claims or unjustified service/transport scope expansion.
+1. State decision, actors, constraints, non-goals and observable acceptance, including why the existing modular monolith boundary is insufficient if proposing a split.
+2. Trace current data/authorization/transaction ownership and failure recovery. Diagram only affected browser REST/SSE/WSS, discovery/JWKS, DB/outbox/Kafka/Redis paths; label planned versus existing nodes.
+3. Compare viable alternatives against security, reliability, operations, compatibility, reversibility and measured scale. Distinguish documented prerequisites from integration evidence.
+4. Write the proposed ADR at `docs/architecture/adr/NNNN-short-name.md` using the [existing ADR template](assets/adr-template.md), with consequences, migration/rollback, policy/retry/ordering boundaries, required tests and a reconsideration trigger. Do not silently mark pending bearer/BFF, retention, outbox or hosting decisions accepted.
+5. Review contract dependencies with the relevant supporting skill, update traceability and validate links/Mermaid. Return the specific decision still needed before dependent implementation.
 
-## Review checklist
+## Decisions and failure handling
 
-- Can a reviewer locate data owners, discovery/JWKS, trust boundaries and failure/revocation paths?
-- Are trade-offs, open decisions, acceptance and actual evidence clearly distinguished?
+If evidence or an owner decision is missing, keep the ADR proposed and isolate work that does not depend on it. Prefer the simplest boundary meeting actual requirements; do not invent performance results, microservices or exactly-once guarantees.
 
-## Acceptance criteria
+## Verification
 
-Affected requirements trace to a coherent design and future tests; links and Mermaid syntax validate. Material decisions have reviewable ADR status and alternatives; approval is pending unless evidenced. Execute only work authorized by the user's task. Foundation documentation does not imply application implementation or deployment permission.
+Validate affected diagrams/links and walk one success, one denied and one recovery flow against the decision. Cite real compatibility or measurement evidence and explicitly list checks not run.
+
+## Output contract
+
+Return decision scope/requirement IDs, alternatives/trade-offs, proposed ADR path/status, affected boundaries, migration/recovery plan, validation and unresolved approval.
+
+## Acceptance and review
+
+- A reviewer can trace affected trust/data/transaction and failure boundaries to observable acceptance.
+- ADR status and evidence limits are explicit; alternatives and future reconsideration are actionable without implying implementation.

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "react-form",
+    "prompt": "Build a React product form with keyboard validation and add a Browser acceptance scenario; the API contract is unchanged.",
+    "primary": "react-development",
+    "supporting": [
+      "robot-framework"
+    ],
+    "exclude": [
+      "spring-boot-development",
+      "system-design"
+    ]
+  },
+  {
+    "id": "rest-endpoint",
+    "prompt": "Implement a Java 21 scoped product REST endpoint, including uniqueness and transaction rollback behavior.",
+    "primary": "spring-boot-development",
+    "supporting": [
+      "database-design"
+    ],
+    "exclude": [
+      "react-development"
+    ]
+  },
+  {
+    "id": "transaction-outbox",
+    "prompt": "Design a product database transaction that atomically commits audit and outbox, and specify duplicate/crash recovery.",
+    "primary": "database-design",
+    "supporting": [
+      "event-driven-architecture"
+    ],
+    "exclude": [
+      "react-development",
+      "websocket-development"
+    ]
+  },
+  {
+    "id": "sse-recovery",
+    "prompt": "Repair an SSE cursor gap after Redis loss and reconcile unread bell state without duplicate notifications.",
+    "primary": "sse-development",
+    "supporting": [
+      "event-driven-architecture",
+      "react-development"
+    ],
+    "exclude": [
+      "websocket-development"
+    ]
+  },
+  {
+    "id": "websocket-auth-review",
+    "prompt": "Audit whether revoked WebSocket room subscribers can still receive unauthorized outbound messages.",
+    "primary": "security-review",
+    "supporting": [
+      "websocket-development"
+    ],
+    "exclude": [
+      "code-review",
+      "sse-development"
+    ]
+  },
+  {
+    "id": "robot-acceptance",
+    "prompt": "Write Robot API acceptance for two branch identities and review fixture credentials and report redaction.",
+    "primary": "robot-framework",
+    "supporting": [
+      "security-review"
+    ],
+    "exclude": [
+      "react-development",
+      "observability-performance"
+    ]
+  },
+  {
+    "id": "ci-release-review",
+    "prompt": "Review CI release readiness for untrusted PR permissions, schema-safe rollback and post-promotion smoke signals.",
+    "primary": "ci-release",
+    "supporting": [
+      "security-review",
+      "database-design",
+      "observability-performance"
+    ],
+    "exclude": [
+      "react-development",
+      "robot-framework"
+    ]
+  },
+  {
+    "id": "websocket-reconnect",
+    "prompt": "Implement chat reconnect with fresh-token subscriptions and Browser acceptance for multi-tab presence TTL.",
+    "primary": "websocket-development",
+    "supporting": [
+      "robot-framework"
+    ],
+    "exclude": [
+      "sse-development"
+    ]
+  },
+  {
+    "id": "kafka-consumer",
+    "prompt": "Repair Kafka consumer duplicate effects and durable dedupe acknowledgment, with atomic PostgreSQL side effects.",
+    "primary": "event-driven-architecture",
+    "supporting": [
+      "database-design"
+    ],
+    "exclude": [
+      "react-development"
+    ]
+  },
+  {
+    "id": "container-runtime",
+    "prompt": "Review Java 21 multi-stage application packaging and CI image promotion boundaries for a Compose environment.",
+    "primary": "docker-infrastructure",
+    "supporting": [
+      "spring-boot-development",
+      "ci-release"
+    ],
+    "exclude": [
+      "react-development"
+    ]
+  },
+  {
+    "id": "adr-architecture",
+    "prompt": "Propose an ADR for branch-policy caching and event invalidation across instances; compare security and event recovery alternatives.",
+    "primary": "system-design",
+    "supporting": [
+      "security-review",
+      "event-driven-architecture"
+    ],
+    "exclude": [
+      "react-development"
+    ]
+  },
+  {
+    "id": "correctness-review",
+    "prompt": "Review a diff for lost updates and rollback regressions; separately review an affected trust boundary without duplicating findings.",
+    "primary": "code-review",
+    "supporting": [
+      "security-review"
+    ],
+    "exclude": [
+      "documentation"
+    ]
+  },
+  {
+    "id": "documentation-validation",
+    "prompt": "Update requirements traceability and docs validation evidence, then review the changed validator for regressions.",
+    "primary": "documentation",
+    "supporting": [
+      "code-review"
+    ],
+    "exclude": [
+      "ci-release"
+    ]
+  },
+  {
+    "id": "latency-measurement",
+    "prompt": "Investigate a measured product-list latency regression and N+1 queries using reproducible resource-bounded measurements.",
+    "primary": "observability-performance",
+    "supporting": [
+      "database-design",
+      "spring-boot-development"
+    ],
+    "exclude": [
+      "ci-release"
+    ]
+  }
+]

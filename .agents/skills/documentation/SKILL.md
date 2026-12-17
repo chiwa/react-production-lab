@@ -1,35 +1,46 @@
 ---
 name: documentation
-description: Create or update English repository docs, diagrams, requirement traceability and evidence-based chapter progress.
+description: Maintain English repository documentation, ADR links, FR/NFR coverage and evidence ledgers; run deterministic Markdown, skill, Mermaid and gitignore checks. Skip application feature implementation.
+metadata:
+  version: "2.0"
 ---
 
 # Documentation
 
-## Responsibilities
+## When to use
 
-Keep requirements/design/standards/evidence consistent, preserving drafts and honestly labelling future capabilities.
+Use for documentation/refactoring, skill resource links, requirement traceability or doc-tool checks. Do not use as primary for application behavior or a substantive security audit.
 
-## Applicable standards
+## Composition
 
-Read [AGENTS](../../../AGENTS.md), [engineering standards](../../../docs/ENGINEERING_STANDARDS.md), and [requirements](../../../docs/REQUIREMENTS.md), [roadmap](../../../docs/ROADMAP.md), [feature matrix](../../../docs/FEATURE_MATRIX.md), [progress](../../../docs/PROGRESS.md). Trace NFR-06,09–10 and affected FR/NFR IDs as applicable. Referenced root files such as CONTRIBUTING.md and SECURITY.md resolve from the repository root.
+Primary for documentation/tooling. Add `system-design` for new architecture decisions, `code-review` for correctness review or `security-review` for threat claims; skill-creator guidance applies when creating/refactoring skills.
 
-## Implementation guidance
+## Minimal context
 
-- Inspect relevant docs, refs/status and untracked work before editing. Separate historical evidence from current state and preserve unrelated drafts/machine settings.
-- State scope/status, requirement IDs, alternatives, open decisions and observable acceptance. Link canonical architecture/standards rather than duplicating full policy.
-- Align Mermaid with trust/data/operational flows and planned components. Verify new/changed compatibility claims against official dated sources; source review is not integration testing.
-- Validate relative links, metadata, fences/tables, requirement rows and Mermaid syntax. Record parser/tool versions and limitations; syntax is not visual rendering review.
-- Update progress/feature status only with implementation/test/merge evidence. Commit concise redacted conclusions, not generated reports; describe observed and intended branch stack separately.
+Read changed docs and direct references plus affected requirement rows/status evidence. Load [validation usage](../../../tools/docs/README.md) only when running checks, and [skill system guide](../../../docs/AGENT_SKILLS.md) for routing/format changes. IDs: NFR-06,09–10 and affected requirements.
 
-## Prohibited practices
+## Workflow
 
-No invented runtime/CI/security passes, fabricated approval, premature completion, secrets in examples, placeholders posed as evidence or automatic merge/tag actions.
+1. Establish artifact scope, evidence date/base and which claims change. Preserve prior evidence as historical rather than silently rewriting it to current status.
+2. Write concrete scope/status, requirement coverage, alternatives/open decisions and observable acceptance. Link canonical standards/design instead of duplicating complete policy.
+3. For compatibility/discovery claims, inspect official sources and date them; source compatibility is not a successful dependency install or runtime test.
+4. Run the maintained validators from tools/docs for relative links/anchors, fenced blocks, FR/NFR rows, skill metadata/structure, Mermaid parsing and gitignore assertions. Use the documented isolated tool environment; do not rely on a developer-specific /tmp path.
+5. Fix diagnostics at file/line and rerun affected checks. For tool absence return exit-2 dependency guidance and report not-run rather than silently skipping. Validate new scripts with adversarial fixtures, not only current docs.
+6. Update progress with exact commands/results, environment, limits and open decisions; use the standard output contract below. For branch-dependent docs ensure references resolve in the reviewed tree.
 
-## Review checklist
+## Decisions and failure handling
 
-- Are Java 21, transport/auth contracts and documented/planned/verified states consistent?
-- Do links/diagrams/traceability resolve and do outcomes expose missing gates and open decisions?
+If a referenced resource is planned, name it as planned text instead of a broken link presented as existing evidence. Keep Mermaid syntax and visual review distinct. Do not promote implemented/verified/chapter-complete status without its evidence or report a failed/unavailable check as passing.
 
-## Acceptance criteria
+## Verification
 
-Required docs/metadata exist, relative links/fences/diagram syntax validate, coverage is preserved and evidence limits are explicit. Report changes, checks, issues and Git status; local validation does not satisfy human review/merge. Execute only work authorized by the user's task. Foundation documentation does not imply application implementation or deployment permission.
+Run python tools/docs/validate.py --root . for the full documented check set after dependency setup, plus python -m unittest discover -s tools/docs/tests. Report each result and any unsupported Markdown constructs; no validator is a full security or prose-quality audit.
+
+## Output contract
+
+Return changed documents/resources, FR/NFR coverage, validation commands/counts/exit codes, actual evidence limits, unresolved decisions and handoff readiness.
+
+## Acceptance and review
+
+- Links/anchors, fences, requirement coverage, skill format, Mermaid and ignore rules pass or have explicitly reported actionable failures.
+- Maintained validators detect representative malformed fixtures, and documentation status matches evidence without claiming application/runtime verification.

@@ -1,35 +1,47 @@
 ---
 name: database-design
-description: Design or review schema, migrations, scoped queries, transactions and optimistic concurrency for H2 demo and PostgreSQL profiles.
+description: Design or change relational schema, migrations, scoped queries, JPA fetch plans, transactions and optimistic locking. Use for persistence invariants; skip UI state and broker-only routing.
+metadata:
+  version: "2.0"
 ---
 
 # Database Design
 
-## Responsibilities
+## When to use
 
-Preserve domain invariants, data ownership and durable recovery. PostgreSQL is authoritative for persistent acceptance.
+Use for migrations, query shape, decimal precision, transaction races or persistence performance. Do not use as primary for a UI cache defect or Kafka-only delivery design.
 
-## Applicable standards
+## Composition
 
-Read [AGENTS](../../../AGENTS.md), [engineering standards](../../../docs/ENGINEERING_STANDARDS.md), and [system architecture](../../../docs/architecture/SYSTEM_ARCHITECTURE.md), [security architecture](../../../docs/architecture/SECURITY_ARCHITECTURE.md), [testing strategy](../../../docs/TESTING_STRATEGY.md). Trace FR-02–05,07–09,12–14,19; NFR-01,04,06–08 as applicable. Referenced root files such as CONTRIBUTING.md and SECURITY.md resolve from the repository root.
+Primary for DB invariants/transaction boundaries. Add `event-driven-architecture` when the transaction owns outbox/dedupe state, `spring-boot-development` for service/HTTP mapping, or `observability-performance` for measured SQL/query cost.
 
-## Implementation guidance
+## Minimal context
 
-- Map tables/constraints to modules/invariants: unique SKU, nonnegative values, decimal money/currency, UTC timestamps and versions. Separate identity storage.
-- Use versioned migrations and synthetic profile-bound seeds; validate fresh and upgrade paths with compatible rollback/restore strategy for destructive changes.
-- Apply scope before count/page/aggregation; check old/target branch and protect policy check-write races transactionally.
-- Commit business/audit/outbox coherently with bounded transactions and no remote calls under locks. Reject stale versions as 409; import batches report partial commit/cancellation.
-- Use durable unique dedupe keys and measured scoped-query indexes. Define recipient cursor allocation/commit ordering so concurrent notification commits cannot be skipped.
+Read the affected entities, repository queries, service transactions, applied migrations and profile config. Consult [database standards](../../../docs/ENGINEERING_STANDARDS.md#database-concurrency-and-event-processing). IDs: FR-02–05,07–09,12–14,19; NFR-01,04,06–08.
 
-## Prohibited practices
+## Workflow
 
-No H2-as-PostgreSQL proof, rewritten applied migrations, destructive persistent auto-schema/seed, floating-point money, unbounded queries, cross-module direct writes or internal DB errors in APIs.
+1. List owned data, uniqueness/check/FK invariants, role/branch predicates and affected read/write paths. Define concurrent and rollback examples before selecting locks/isolation.
+2. Inspect existing migration history and naming. For selected Flyway use V<version>__<description>.sql and never edit applied migrations; if another tool is selected follow its convention. Test empty-schema and representative upgrade paths.
+3. Define decimal precision/scale and rounding by domain contract, using BigDecimal/NUMERIC plus currency, not float/double. Enforce unique SKU, nonnegative values, UTC instants and version constraints at DB and service boundaries.
+4. In persistent/production profiles use versioned migration plus schema validation, never create/update/create-drop as an implicit migration. Keep H2 seeds/profile behavior separate and synthetic; PostgreSQL is authoritative for dialect/locking/migration acceptance.
+5. Require `spring.jpa.open-in-view=false`: the persistence context must not remain open through controller serialization. Fetch required associations/projections and map DTOs within the appropriate service transaction; do not rely on lazy loads in controllers, serializers or after the transaction closes. Bound each business transaction with audit/outbox where required; avoid network calls under locks. Reject stale versions as 409 through the API adapter. Protect policy check-write races, old/target branch and checkpointed import/bulk partial outcomes.
+6. Inspect JPA fetch plans for N+1 on paged lists: measure query counts, use explicit fetch/projection/batch strategies and verify count/pagination correctness. Index scoped access paths from observed plans; do not add indexes or collection fetch joins to pagination blindly.
+7. Define commit-safe recipient cursor allocation and durable dedupe keys. For outbox work, ensure business/audit/event intent share one commit and rollback; delegate publication/acknowledgment semantics to event-driven-architecture.
 
-## Review checklist
+## Decisions and failure handling
 
-- Are constraints/policy and same-version/branch-change races verified under concurrent transactions?
-- Are migration/restart, dedupe/cursor ordering and backup/restore implications explicit?
+For destructive migration, return expand/contract, restore and compatibility options before proceeding. If decimal policy, isolation, bulk atomicity or cursor ordering is unsettled, record a proposed ADR/contract rather than fixing a silent default. Do not claim H2 proves PostgreSQL parity or use presence as a lock.
 
-## Acceptance criteria
+## Verification
 
-PostgreSQL integration demonstrates migration/invariant preservation, conflict rejection, rollback and restart durability. Report H2 smoke/reset separately. Without application tooling, schemas remain designs with pending integration evidence. Execute only work authorized by the user's task. Foundation documentation does not imply application implementation or deployment permission.
+Run selected migration validation and PostgreSQL integration: clean/upgrade schema, constraints, concurrent same-version writes, rollback/outbox atomicity and restart durability. Verify open-in-view is disabled and required associations are fetched/mapped inside service transaction boundaries; serialization after return must trigger neither lazy-loading errors nor additional SQL. Use query-count/plan evidence for N+1 fixes; report H2 reset smoke separately.
+
+## Output contract
+
+Return schema/migration delta, invariants and precision choices, transaction/isolation scope, query-count evidence, compatibility/restore plan, checks and unresolved decisions.
+
+## Acceptance and review
+
+- Affected invariants and transaction rollback hold under PostgreSQL concurrency; persistent startup validates schema without destructive recreation.
+- Query changes avoid N+1 with measured counts and preserve scoped pagination; schema/precision/ordering choices are approved or visibly proposed.

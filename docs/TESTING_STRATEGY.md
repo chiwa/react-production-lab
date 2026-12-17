@@ -70,3 +70,10 @@ Accessibility requires automated checks plus manual keyboard/screen-reader, focu
 ## Foundation-only validation
 
 For Chapter 00.4, check English status/traceability consistency, relative links, skill YAML metadata and required skill sections, Markdown fences/Mermaid syntax, whitespace, ignore behavior and preservation of existing IDE/docs files. Verify `.java-version` is 21 and all future application build/runtime guidance agrees. Review Git parent/base/merge ordering without mutating refs. Record these results in [progress](PROGRESS.md). Do not run nonexistent build/test commands or mark planned automated gates as implemented.
+
+Chapter 00.4.1 maintains these checks under [tools/docs](../tools/docs/README.md), including
+negative fixtures for malformed links/fences/metadata, traceability loss, ignore negation,
+Mermaid rejection and exit codes. Tooling unit tests are implemented documentation
+automation; the application test layers above remain planned. [Routing exercises](AGENT_SKILLS.md)
+are manual instruction dry runs plus structural composition checks, not application tests,
+independent model evaluation or proof of automatic skill discovery. Do not equate them.

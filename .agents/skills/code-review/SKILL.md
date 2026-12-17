@@ -1,35 +1,45 @@
 ---
 name: code-review
-description: Review repository diffs for correctness, regressions, maintainability, requirement coverage and genuine validation evidence.
+description: Review a scoped diff for correctness, regressions, data integrity, lifecycle and test evidence. Use for implementation or documentation review; security threat audits use security-review.
+metadata:
+  version: "2.0"
 ---
 
 # Code Review
 
-## Responsibilities
+## When to use
 
-Assess a scoped code or documentation diff against its requirements/base without automatically committing, staging or merging.
+Use for a PR/diff review or regression investigation. Do not use as primary for a dedicated vulnerability audit, design creation or implementation request.
 
-## Applicable standards
+## Composition
 
-Read [AGENTS](../../../AGENTS.md), [engineering standards](../../../docs/ENGINEERING_STANDARDS.md), and [testing strategy](../../../docs/TESTING_STRATEGY.md), [feature matrix](../../../docs/FEATURE_MATRIX.md). Trace Changed FR/NFR IDs; NFR-06,08–10 for review governance as applicable. Referenced root files such as CONTRIBUTING.md and SECURITY.md resolve from the repository root.
+Primary for correctness/regression review. Add the affected implementation skill for domain mechanics. Add `security-review` for a changed trust boundary or a dedicated security pass; it owns threat findings. Deduplicate shared findings by owner/ID rather than reporting twice.
 
-## Implementation guidance
+## Minimal context
 
-- Read CONTRIBUTING.md. Inspect status, base/target, full diff and callers; stacked diffs must exclude ancestor-only work. Include untracked files absent from normal git diff.
-- Prioritize observable correctness, security, data loss, concurrency, lifecycle cleanup and failure recovery before style. Assess SOLID by responsibilities rather than interface counts.
-- Check contract/schema compatibility and whether tests detect the intended regression rather than incidental mock call order.
-- Compare claims to actual commands/reports and docs/progress. Distinguish passed, failed, not run and reasoning-only conclusions.
-- Give severity, exact file/line, affected scenario and practical fix for substantiated findings. Fix only within requested/authorized scope and recheck affected behavior.
+Inspect requested base/head, status/index/untracked scope, changed files and direct callers/tests. Read [review rubric](references/severity.md) and use [report template](assets/review-report.md). Consult [standards](../../../docs/ENGINEERING_STANDARDS.md) only for relevant conventions. IDs: changed FR/NFR; NFR-06,08–10.
 
-## Prohibited practices
+## Workflow
 
-No invented bugs to fill a quota, cosmetic churn, unrelated rewrites, resets/cleanups, fabricated approval or treating self-review as human merge approval.
+1. Establish the reviewed artifact/base, excluded ancestor-only changes and available evidence. For a stack, compare to its parent; include relevant untracked/staged content that normal diff omits.
+2. Trace changed behavior through callers/contracts and identify a concrete regression scenario. Prioritize data loss, transactions/concurrency, async resource cleanup, compatibility and recoverability over style.
+3. Inspect tests for meaningful observable assertions and missing negative/failure cases. Run targeted available checks; never infer a suite pass from a report filename or generated code.
+4. Classify substantiated findings with the rubric and include file:line, trigger, impact, recommendation and verification. Transfer authorization/exposure findings to security-review when composed, retaining cross-references.
+5. Return blockers, nonblocking findings and evidence limits. If fixes are requested, apply only scoped fixes and re-run affected checks, then re-review those paths.
 
-## Review checklist
+## Decisions and failure handling
 
-- Are base/diff, preserved existing work, traceability and acceptance correct?
-- Where affected, do policy, transactions/retries, expiry and cache cleanup match architecture?
+If the base/caller contract is unavailable, report the review limit instead of inventing a bug. A risk hypothesis belongs in open questions until supported. No arbitrary finding quota, unrelated rewrite or style-only blocking where no standard requires it.
 
-## Acceptance criteria
+## Verification
 
-Produce an evidence-backed prioritized review with validation limitations and residual risks. Report Git status; any fixes receive affected checks. Never mark unrun gates passed or merge automatically. Execute only work authorized by the user's task. Foundation documentation does not imply application implementation or deployment permission.
+Check each finding against an actual path/line and plausible trigger; ensure a proposed regression test would fail before the fix. Report commands/outcomes and unresolved coverage, including no-findings-with-limitations when appropriate.
+
+## Output contract
+
+Use the report template: scope/base, executive result, severity-ranked C-prefixed findings, executed checks, open questions and residual risks. Every finding includes file, line, impact, recommendation and verification; distinguish author self-review from independent review.
+
+## Acceptance and review
+
+- All findings are evidence-backed and actionable; duplicate security findings have a single owner and cross-reference.
+- The reviewed scope, actual validation and limits are clear; absence of findings is not a blanket correctness/security guarantee.

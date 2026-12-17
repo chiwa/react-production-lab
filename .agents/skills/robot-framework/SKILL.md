@@ -1,35 +1,46 @@
 ---
 name: robot-framework
-description: Create or review Robot RequestsLibrary API and Browser Library UI suites with isolated identities and reproducible evidence.
+description: Author or repair Robot Framework RequestsLibrary API and Browser Library UI acceptance suites. Use for business acceptance and multi-user evidence; skip unit tests and raw protocol-only assertions.
+metadata:
+  version: "2.0"
 ---
 
 # Robot Framework
 
-## Responsibilities
+## When to use
 
-Express user/API acceptance and denied cases without duplicating implementation tests. Use reviewed helpers/integration tests for raw protocol gaps.
+Use for user/API acceptance scenarios, fixture isolation and redacted Robot reports. Do not use as primary for unit tests, load tests or low-level SSE/STOMP parser assertions.
 
-## Applicable standards
+## Composition
 
-Read [AGENTS](../../../AGENTS.md), [engineering standards](../../../docs/ENGINEERING_STANDARDS.md), and [testing strategy](../../../docs/TESTING_STRATEGY.md), [feature matrix](../../../docs/FEATURE_MATRIX.md), [security architecture](../../../docs/architecture/SECURITY_ARCHITECTURE.md). Trace NFR-08 and scenario-specific FR/NFR IDs as applicable. Referenced root files such as CONTRIBUTING.md and SECURITY.md resolve from the repository root.
+Primary for acceptance suites. Add `spring-boot-development` for API fixture/contract changes, `react-development` for UI hooks/selectors, `sse-development` / `websocket-development` for protocol helpers, or `security-review` for test credential/policy design.
 
-## Implementation guidance
+## Minimal context
 
-- Inspect existing runners before choosing commands. Pin Robot/Python/libraries, Node/browser binaries and services; record profile/tool versions.
-- Tag cases by requirement/chapter/layer, reuse business keywords and isolate synthetic IDs. Assert observable body/status/UI, including negative role/branch cases.
-- RequestsLibrary uses a reviewed test identity/token flow with explicit expected statuses. Do not weaken the public SPA client or enable password grants for convenience; redact keyword logs/artifacts.
-- Browser Library uses accessible/stable selectors, independent contexts per user and pages for tab behavior. Assert both recipient bell/chat delivery and nonrecipient isolation.
-- Wait on observable event/count/job state with bounded polling/assertions; teardown contexts/connections even on failure. Keep output in ignored report directories and diagnose flakes.
+Inspect existing runner/config, suite/resources layout, supported Python/Robot/Browser/Node versions and feature acceptance. Read [Robot conventions](../../../docs/TESTING_STRATEGY.md#robot-framework-conventions). IDs: NFR-08 and scenario-specific FR/NFR.
 
-## Prohibited practices
+## Workflow
 
-No fixed sleeps as synchronization, shared mutable login across users/tests, production data/resets, exposed tokens, duplicate standalone Playwright suites without rationale or fabricated pass/report links.
+1. Translate acceptance into tagged independent scenarios. Use tests/robot/api/, tests/robot/browser/ and tests/robot/resources/ when initializing the approved suite; retain an established layout if it differs and document the mapping.
+2. Apply proposed tag taxonomy: chapter:NN, req:FR-xx or req:NFR-xx, layer:api or layer:browser, and smoke/regression; add security/recovery for those cases. Keep taxonomy tool-independent until runner selection is confirmed.
+3. Create per-test synthetic resource IDs and independent authorized identities/branches/rooms. Obtain API credentials through the reviewed fixture auth flow, not a weaker production SPA/password grant. Cleanup only owned data and always close contexts/connections.
+4. RequestsLibrary asserts explicit status and contract body for allowed and denied cases. Browser Library uses accessible/stable selectors, one context per user and separate pages for tab behavior; assert nonrecipient isolation as well as delivery.
+5. Wait on observable event IDs/counts/job state with bounded polling/assertions; replace sleeps with readiness conditions. Keep business keywords reusable without hiding key assertions; isolate raw protocol helpers when needed.
+6. Prove credential redaction using harmless sentinels in logs, output.xml, screenshots and traces before publishing artifacts. Keep tokens out of visible keyword args; redaction must include failure paths. Pin tool/browser binaries and record environment/results.
 
-## Review checklist
+## Decisions and failure handling
 
-- Are fixtures independent, waits state-based and failure cleanup reliable?
-- Do reports prove positive/negative behavior without secrets, and are raw streaming test gaps explicit?
+If test identity provisioning or runner commands are missing, return a fixture/runner plan and execute only available checks. A flaky test is a defect to diagnose, not rerun-until-green. Do not share mutable login/data across parallel tests or duplicate full standalone Playwright suites without a reason.
 
-## Acceptance criteria
+## Verification
 
-Required API/UI cases pass in the recorded environment with redacted output.xml/log.html/report.html and relevant artifacts when runners exist. Missing services/tooling means pending evidence, not passed tests; docs-only tasks provide the scenario plan. Execute only work authorized by the user's task. Foundation documentation does not imply application implementation or deployment permission.
+Run the targeted API/UI suite with isolated data, verify teardown after forced assertion failure and inspect redacted artifacts. Verify both positive and cross-branch/recipient negative results; low-level protocol gaps go to integration/helpers rather than claims about RequestsLibrary streaming.
+
+## Output contract
+
+Return scenario/requirement tags, fixture/context isolation, exact runner/tool versions, actual pass/fail/not-run counts, redacted report locations and unresolved gaps.
+
+## Acceptance and review
+
+- Scenarios wait deterministically on business state and remain independent across users/parallel runs and failure teardown.
+- Artifacts prove the specified allowed/denied journeys without credentials; missing runners/services are reported as not run, never passing acceptance.

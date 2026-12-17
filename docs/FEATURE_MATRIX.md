@@ -1,6 +1,6 @@
 # Feature Matrix — Chapter 00.3
 
-Status: design proposal, documentation only. **Every runtime capability below is planned; none is implemented or runtime-verified.** Requirements/roadmap and the five Chapter 00.3 documents describe a target architecture. Chapter 00.4 adds authored standards and skills; see [engineering standards](ENGINEERING_STANDARDS.md), [testing strategy](TESTING_STRATEGY.md) and [progress](PROGRESS.md). No application directories, dependency manifests, application test reports or workflows exist at this review.
+Status: design proposal, documentation only. **Every runtime capability below is planned; none is implemented or runtime-verified.** Requirements/roadmap and the five Chapter 00.3 documents describe a target architecture. Chapter 00.4 adds authored standards and skills; see [engineering standards](ENGINEERING_STANDARDS.md), [testing strategy](TESTING_STRATEGY.md) and [progress](PROGRESS.md). No application directories, application dependency manifests, application test reports or workflows exist at this review. Chapter 00.4.1 adds [documentation-only validators and tooling dependencies](../tools/docs/README.md), not application implementation.
 
 This matrix refines [Master Requirements](REQUIREMENTS.md) and preserves the chapter ownership in [Roadmap](ROADMAP.md). Acceptance statements below are future checks, not reported results. Design references: [Stack](TECH_STACK.md), [System](architecture/SYSTEM_ARCHITECTURE.md), [Security](architecture/SECURITY_ARCHITECTURE.md), [UI](architecture/UI_DESIGN.md).
 

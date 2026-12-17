@@ -1,35 +1,46 @@
 ---
 name: react-development
-description: Build or review React and TypeScript workspace features, forms, tables and client state in React Production Lab.
+description: Implement or diagnose React/TypeScript feature UI, forms, tables, hooks and client state. Use for UI behavior; skip backend-only work and dedicated security audits.
+metadata:
+  version: "2.0"
 ---
 
 # React Development
 
-## Responsibilities
+## When to use
 
-Deliver accessible feature-scoped React behavior with explicit async states. A foundation documentation task does not authorize application scaffolding.
+Use for a product form, table, workspace interaction or client lifecycle defect. Do not use as primary for API contracts, transport protocol implementation or a security audit.
 
-## Applicable standards
+## Composition
 
-Read [AGENTS](../../../AGENTS.md), [engineering standards](../../../docs/ENGINEERING_STANDARDS.md), and [UI design](../../../docs/architecture/UI_DESIGN.md), [testing strategy](../../../docs/TESTING_STRATEGY.md). Trace FR-01–05,08,10–12,15–18; NFR-02–04,06,08 as applicable. Referenced root files such as CONTRIBUTING.md and SECURITY.md resolve from the repository root.
+Primary for UI behavior. Add `spring-boot-development` only when the API contract changes, `robot-framework` for browser acceptance, or `sse-development` / `websocket-development` for transport work. A dedicated threat review belongs to `security-review`.
 
-## Implementation guidance
+## Minimal context
 
-- Inspect existing feature patterns and package peers. Use strict types and validate unknown external JSON instead of hiding mismatches with assertions.
-- Assign server data to TanStack Query, shareable filters/page/sort to validated URL state, forms to React Hook Form/Zod and transient shared panels to narrowly subscribed Zustand. Theme/locale use small Context providers.
-- Scope query keys by identity/branch and clear caches/stores on logout or identity change. Snapshot/rollback optimistic edits; reconcile uncertain writes and provide a 409 review/retry flow.
-- Hooks clean up requests, timers and subscriptions on unmount/account change and tolerate development remounts. Model loading, refreshing, empty, denied, offline and error states.
-- Compose labelled keyboard-accessible controls with modal focus/unsaved-change behavior, localization and reduced motion. Measure before memoization or virtualization.
+Read the affected feature, adjacent tests, dependency manifest/lockfile and only the relevant [UI state boundaries](../../../docs/architecture/UI_DESIGN.md). Consult [React standards](../../../docs/ENGINEERING_STANDARDS.md#react-and-typescript) for conventions. Relevant IDs: FR-01–05,08,10–12,15–18; NFR-02–04,06,08.
 
-## Prohibited practices
+## Workflow
 
-No unsafe any/assertion shortcuts, persisted bearer tokens, UI-only authorization, permanent duplicate server state in Zustand, silent mutation queues or untrusted HTML.
+1. Trace the user action through component, hook, query and API boundary. Write visible success, invalid-input, denied, loading/empty and recovery examples before editing.
+2. Check installed React, React DOM, types and component/form peers from manifests and lockfiles. If absent, produce a compatible selection proposal; do not assume React 19 candidates are already installed or suppress peer errors.
+3. Preserve the `products`, `notifications`, `collaboration` and `preferences` feature modules, with `shared` as their supporting layer. Keep the change inside its owning feature; do not move domain behavior into shared merely for reuse. Put server data in TanStack Query, shareable filters/page/sort in validated URL state, forms in React Hook Form/Zod, theme/locale in small Context providers and transient shared panel state in narrow Zustand subscriptions. Prefer component-local state when sharing is unnecessary.
+4. Validate unknown API data and use strict types. Scope query keys by account/branch, cancel stale requests and clear cached data on scope/identity changes. Snapshot optimistic edits, rollback failures and reconcile unknown mutation outcomes before retry.
+5. Handle API failures explicitly: field errors, safe 403/404, 409 review/refresh and bounded read retries. Error boundaries cover render/lazy-chunk failures, not fetch/event-handler exceptions; preserve safe drafts and expose a recovery action.
+6. Compose accessible labels, focus/unsaved-change behavior, Thai/English formatting and reduced motion. Clean up effects/aborts/timers on remount/unmount and identity changes. Measure render work before memoization/virtualization.
 
-## Review checklist
+## Decisions and failure handling
 
-- Are query keys/reset and hook cleanup identity-safe, with rollback and actionable errors?
-- Are keyboard/focus and all async/permission states covered without confusing UI controls with security?
+If an API contract is missing, stop the dependent binding and return the minimal proposed contract to its owner. If permissions change, purge affected caches and reconcile rather than trusting hidden controls. Do not use any/unsafe casts to conceal contract errors, inject untrusted HTML, duplicate permanent server state in Zustand or silently queue sensitive mutations.
 
-## Acceptance criteria
+## Verification
 
-Once tooling exists, record type/lint/component/build and relevant Robot UI results, including invalid form, server error and affected conflict/identity cleanup cases. No runtime pass without execution. Execute only work authorized by the user's task. Foundation documentation does not imply application implementation or deployment permission.
+Discover existing scripts, then run relevant strict types, lint, component/build checks. Demonstrate keyboard/validation/API-error behavior, cleanup on remount and applicable conflict/account-switch regressions. Add Browser acceptance for the user journey when requested; name missing tools rather than invent commands.
+
+## Output contract
+
+Return changed feature boundaries, state ownership, contract assumptions, observable before/after behavior, executed checks and recovery/accessibility gaps.
+
+## Acceptance and review
+
+- A user can complete the intended flow with keyboard and understand validation/server failures; stale updates cannot silently overwrite newer data.
+- Identity-safe query state and deterministic cleanup are tested where affected; React peer compatibility is evidenced by actual resolution/build or explicitly pending.

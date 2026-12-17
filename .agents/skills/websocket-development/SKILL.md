@@ -1,35 +1,46 @@
 ---
 name: websocket-development
-description: Design or review STOMP chat and presence with authenticated CONNECT, per-message policy and safe reconnection.
+description: Implement or diagnose STOMP chat, destinations, reconnect and Redis-backed presence. Use for bidirectional collaboration; security audits use security-review as primary.
+metadata:
+  version: "2.0"
 ---
 
-# Websocket Development
+# WebSocket Development
 
-## Responsibilities
+## When to use
 
-Deliver authorized bidirectional collaboration and ephemeral presence. Keep product writes on REST with optimistic locking.
+Use for chat/presence protocol behavior or implementation. Do not use as primary for SSE notifications, product writes or a dedicated authorization audit.
 
-## Applicable standards
+## Composition
 
-Read [AGENTS](../../../AGENTS.md), [engineering standards](../../../docs/ENGINEERING_STANDARDS.md), and [system architecture](../../../docs/architecture/SYSTEM_ARCHITECTURE.md), [security architecture](../../../docs/architecture/SECURITY_ARCHITECTURE.md), [testing strategy](../../../docs/TESTING_STRATEGY.md). Trace FR-07,11–12,19–20; NFR-01,04–05,08 as applicable. Referenced root files such as CONTRIBUTING.md and SECURITY.md resolve from the repository root.
+Primary for collaboration implementation. Add `security-review` for trust changes (it becomes primary for an audit), `database-design` for retained chat, `react-development` for drawer UI or `robot-framework` for multi-user acceptance.
 
-## Implementation guidance
+## Minimal context
 
-- Origin-check WSS upgrade; JWT-authenticate STOMP CONNECT before message authorization. Bound pre-auth time and reject application frames before authentication.
-- Explicitly decide HTTP/messaging CSRF for bearer/session mode. Browser upgrades cannot attach arbitrary bearer headers.
-- Default-deny destinations: recheck role/room/branch/product on every SEND/SUBSCRIBE, deny client broker-prefix SEND/physical user queues, validate size/schema/rate and stamp sender/time.
-- Filter current outbound recipients and evict revoked existing subscriptions on each instance. Spring inbound security alone is insufficient. Schedule idle expiry closure and fresh-token reconnect.
-- Persist chat before application acknowledgment/broadcast under the history/dedupe contract. Presence is session/resource TTL advice; throttle typing/editing, dedupe Redis echo and reconcile lost chat fan-out.
+Inspect handshake/interceptors, destination registry, subscriptions/fan-out, history and TTL state. Read [message policy](../../../docs/architecture/SECURITY_ARCHITECTURE.md#websocket-message-level-authorization). IDs: FR-07,11–12,19–20; NFR-01,04–05,08.
 
-## Prohibited practices
+## Workflow
 
-No URL/subprotocol tokens, client sender trust, CONNECT-only policy, wildcard/unrestricted topics, infinite retry, Redis-as-STOMP-relay assumption or presence as a write lock.
+1. Enumerate allowed CONNECT/SEND/SUBSCRIBE destinations and data owners; separate app commands, broker topics and per-user queues. Keep product mutations on REST.
+2. Origin-check WSS upgrade, JWT-authenticate bearer in STOMP CONNECT before inbound authorization and reject app frames before auth within a short deadline. Decide messaging/HTTP CSRF for selected auth mode; do not assume custom browser upgrade headers.
+3. Default-deny unknown/wildcard destinations, broker-prefix SEND and physical/other-user queues. Authorize each SEND/SUBSCRIBE with current role/room/branch/product scope; validate frame size/schema/rate and stamp sender/time.
+4. Enforce current outbound recipients and cross-instance revocation eviction for existing subscriptions; Spring inbound authorization alone cannot do this. Close idle sockets at token deadline and remove presence/subscriptions.
+5. Persist accepted chat before application acknowledgment/broadcast with client-ID dedupe and reviewed history contract. Reconnect with fresh credentials, bounded jittered retries, only authorized resubscriptions and history reconciliation.
+6. Key ephemeral presence by principal/session/resource with TTL and throttled typing/editing. Aggregate tabs safely; Redis loss means unknown presence. Dedupe origin echo in local broker fan-out and recover missed durable chat from history.
 
-## Review checklist
+## Decisions and failure handling
 
-- Are missing/expired CONNECT, forbidden SEND/SUBSCRIBE, revoked recipients and cross-origin attempts rejected?
-- Do reconnect/history, TTL/multi-tab/instance behavior and cleanup preserve identity/scope?
+If history retention, CONNECT CSRF or outbound filtering is unsettled, return a scoped proposal/tests instead of assuming defaults. Distinguish frame receipt from durable application acceptance. Do not put bearer in URLs/subprotocols, trust sender fields, treat Redis as a STOMP relay or presence as a write lock.
 
-## Acceptance criteria
+## Verification
 
-Protocol and two-user Browser evidence demonstrate allowed collaboration, zero forbidden delivery and bounded lifecycle recovery. Resolve applicable CSRF/history ADRs before dependent implementation; syntax checks are not runtime verification. Execute only work authorized by the user's task. Foundation documentation does not imply application implementation or deployment permission.
+Send before CONNECT; test wrong origin, expiry while idle, unauthorized SEND/SUBSCRIBE, forged sender, revoked existing subscriptions and slow/oversized clients. Verify multi-tab TTL, instance loss, fresh-token reconnect/history dedupe and cleanup.
+
+## Output contract
+
+Return destination/auth matrix, inbound/outbound enforcement points, acknowledgment/history contract, reconnect/TTL state machine and executed negative/recovery evidence.
+
+## Acceptance and review
+
+- Every command/subscription and already-subscribed recipient remains policy-scoped, including revocation and expiry.
+- Allowed chat and ephemeral presence recover across tabs/instances without duplicate durable messages or indefinite stale online state.

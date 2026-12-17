@@ -1,35 +1,46 @@
 ---
 name: security-review
-description: Review identity, authorization, secrets, files and real-time changes for concrete threats and negative acceptance cases.
+description: Threat-model and review authentication, authorization, secrets, files and transport exposure. Use for trust-boundary or vulnerability reviews; skip general style and regression-only review.
+metadata:
+  version: "2.0"
 ---
 
 # Security Review
 
-## Responsibilities
+## When to use
 
-Find evidence-backed security exposure within changed scope. Do not scan or exploit live targets without authorization.
+Use as primary for an authorization audit, threat model, secrets/file exposure or identity change review. Do not use as primary for general maintainability or ordinary UI validation without a trust change.
 
-## Applicable standards
+## Composition
 
-Read [AGENTS](../../../AGENTS.md), [engineering standards](../../../docs/ENGINEERING_STANDARDS.md), and [security architecture](../../../docs/architecture/SECURITY_ARCHITECTURE.md), [testing strategy](../../../docs/TESTING_STRATEGY.md). Trace FR-06–11,14,17–20; NFR-01,04–05,07–10 as applicable. Referenced root files such as CONTRIBUTING.md and SECURITY.md resolve from the repository root.
+Primary for security audits. Add `websocket-development` / `sse-development` for protocol mechanics, `spring-boot-development` for resource-server checks or `ci-release` for workflow trust. `code-review` owns nonsecurity correctness findings; cross-reference shared issues once.
 
-## Implementation guidance
+## Minimal context
 
-- Read the root SECURITY.md policy. Identify attacker-controlled inputs, sensitive assets, roles/branches/rooms/recipients and trust boundaries; distinguish design from implemented behavior.
-- Inspect PKCE/public clients, memory tokens, trusted discovery/JWKS and signature/algorithm/issuer/audience/time checks. Evaluate key refresh/outage behavior and distinguish expiry from immediate revocation.
-- Trace service/query authorization through IDs/counts/bulk/jobs/files and existing real-time subscriptions. CONNECT alone is insufficient; inspect SEND, SUBSCRIBE and current outbound recipients.
-- Review scheduled SSE/WS expiry, cursor isolation, origins and HTTP/messaging CSRF, input/output/file/CSV limits, queues/rates and secret/log/report exposure.
-- Report severity, file/line, exploit preconditions, impact, mitigation and negative regression case. Redact suspected credentials and recommend rotation rather than copying secrets.
+Read the affected trust flow, authorization policy and relevant [security architecture section](../../../docs/architecture/SECURITY_ARCHITECTURE.md), plus [SECURITY policy](../../../SECURITY.md) for reporting. Use shared [severity rubric](../code-review/references/severity.md) and [security report](assets/security-report.md). IDs: FR-06–11,14,17–20; NFR-01,04–05,07–10.
 
-## Prohibited practices
+## Workflow
 
-No fabricated findings/scan passes, certification claims, secrets in prompts/reports, weakened policy to pass tests, or assumption that gitignore/CORS/hidden UI controls authorize access.
+1. Identify assets, attacker capabilities, inputs, trust boundaries and actual scope. Distinguish design-only review from code, scan or runtime exploit evidence.
+2. Trace PKCE/public-client/token handling and trusted issuer discovery/JWKS with signature/algorithm/audience/time checks; inspect key-cache/outage behavior and do not equate local JWT validation with immediate revocation.
+3. Test policy at IDs/counts/queries, old/target branch, bulk/jobs/files, notification recipient/history and room membership. For streams inspect idle expiry, cursor isolation, CONNECT plus every SEND/SUBSCRIBE and outbound recipients after revocation.
+4. Inspect Origin/CORS and HTTP/messaging CSRF according to selected auth mode, payload/file/CSV safety, queues/rates, secrets and log/report leakage. For CI, trace untrusted PR input to token/runner/artifact privileges.
+5. Use authorized synthetic negative checks only. Report S-prefixed findings with exploit preconditions, file:line, impact, recommendation and verification. Redact credentials; exposed secrets need rotation/exposure assessment, not reproduction in reports.
+6. Triage severity and remaining assurance gaps. A scanner result is supporting evidence, not proof of absence. Route correctness-only defects to code-review and retain a cross-reference when causes overlap.
 
-## Review checklist
+## Decisions and failure handling
 
-- Are cross-branch IDs/counts/streams and revoked subscriptions tested, including idle expiry?
-- Are artifacts redacted and pending CSRF, token/revocation and dependency findings explicit?
+If a token/revocation/CSRF decision is unresolved, record the threat and test gate without inventing the selected control. Do not weaken policy to satisfy a test, run unsolicited live exploits or claim certification. Use SECURITY.md for private disclosure; remediation/waiver ownership stays explicit.
 
-## Acceptance criteria
+## Verification
 
-Deliver prioritized actionable findings or no-findings-with-limitations, requirement mapping and negative evidence/plans. Open blockers stay visible; human waivers name scope, owner, rationale and expiry. Execute only work authorized by the user's task. Foundation documentation does not imply application implementation or deployment permission.
+Exercise positive and negative scope cases, including wrong issuer/audience/expiry and existing-subscriber revocation where affected. Verify no sensitive payload was delivered, not only that an error appeared. Record static/scan/integration evidence separately and redact failure artifacts.
+
+## Output contract
+
+Use the security template: threat scope/assets, evidence level, severity-ranked S findings, attacker preconditions, file/line/impact/recommendation/verification, residual exposure, controls not tested and remediation/waiver decisions.
+
+## Acceptance and review
+
+- Each security finding has a credible exposure path and a negative verification case; uncertain hypotheses remain labelled.
+- Credential/report handling is safe and review limits/pending policy are explicit; no security assurance is inferred from a design-only pass.

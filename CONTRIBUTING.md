@@ -49,3 +49,21 @@ Use the [PR template](.github/pull_request_template.md): state concrete behavior
 ## Definition of completion
 
 Follow the Definition of Done in the engineering standards. A locally finished document is not a merged chapter. Chapter tags are created only after the roadmap's merge/acceptance gates, and foundation subchapters do not independently imply `chapter-00` is complete. Reports belong in redacted CI artifacts; commit concise evidence links and conclusions rather than generated output. No fabricated pass, coverage percentage, approval or production-readiness claim.
+
+## Chapter 00.4.1 dependency extension
+
+`feature/00.4.1-agent-skills-v2` starts at verified standards checkpoint
+`806faf2dffef9a30abf59f25f1c6f6e2e3d8b7c0` (parent `6107ea1`). It has no upstream until
+publication is approved. Review target: `feature/00.4-engineering-standards`;
+eventual order: foundation → 00.3 → 00.4 → 00.4.1 → later 00.5. Initial V2 authoring withheld publication authorization. The subsequent final approval
+authorizes the finalized V2 commit/push with a matching origin upstream and creation of
+`feature/00.5-foundation-review` from that verified remote checkpoint. It does not authorize
+merge, release tags or history rewriting.
+
+No 00.5 work was found in the inspected local tree/refs or origin heads on 2026-12-17.
+If it appears independently, preserve its commits and working changes, review overlapping
+AGENTS/skills/docs edits and integrate the approved V2 checkpoint through a separately
+authorized normal change. Do not reset/rebase/rewrite 00.5 to fit the stack. After parent
+merges, review retargeting and ancestor-free diffs without force-pushing existing history.
+Chapter 00.5 scope itself remains to be defined; these instructions do not authorize
+application implementation. See [V2 guide](docs/AGENT_SKILLS.md).

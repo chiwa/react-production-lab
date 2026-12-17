@@ -1,35 +1,46 @@
 ---
 name: event-driven-architecture
-description: Design or review Kafka events, transactional outbox relays, idempotent consumers and recoverable notification fan-out.
+description: Build or diagnose Kafka domain-event pipelines, transactional outbox relays, idempotent consumers, retry and dead-letter recovery. Skip direct REST-only changes and ephemeral presence-only work.
+metadata:
+  version: "2.0"
 ---
 
 # Event Driven Architecture
 
-## Responsibilities
+## When to use
 
-Define durable event intent and observable at-least-once recovery, separating Kafka processing from browser/Redis delivery.
+Use for durable async processing or notification fan-out recovery. Do not use as primary for plain CRUD transactions without event intent or Redis typing-only updates.
 
-## Applicable standards
+## Composition
 
-Read [AGENTS](../../../AGENTS.md), [engineering standards](../../../docs/ENGINEERING_STANDARDS.md), and [system architecture](../../../docs/architecture/SYSTEM_ARCHITECTURE.md), [testing strategy](../../../docs/TESTING_STRATEGY.md), [feature matrix](../../../docs/FEATURE_MATRIX.md). Trace FR-08–10,13–14,19–20; NFR-01,04–05,08 as applicable. Referenced root files such as CONTRIBUTING.md and SECURITY.md resolve from the repository root.
+Primary for publication/consumption behavior. Add `database-design` for atomic outbox/dedupe persistence, `sse-development` for browser notification delivery, or `observability-performance` for backlog/latency evidence.
 
-## Implementation guidance
+## Minimal context
 
-- Specify envelope/schema evolution, event identity, aggregate key/version, ordering scope and minimal safe payload; define unsupported-schema handling.
-- Commit business/audit/outbox together, lease pending rows recoverably, publish with acknowledgment then mark. Crash after publish predictably produces duplicates.
-- Define relay ordering; partition keys cannot fix already reversed concurrent outbox publication. Consumers handle stale versions or reconcile explicitly.
-- Atomically commit processed-event dedupe and durable effects before offset acknowledgment. Notification uniqueness is recipient/event/kind; external effects need their own idempotency contract.
-- Bound retries/dead letters, authorize replay and observe outbox age/consumer lag. Redis wake-ups fan out hints; durable scans/history recover loss. Consumer groups do not broadcast to every SSE instance.
+Inspect producer/relay/consumer boundaries, event schemas, migrations and selected client/broker config. Read [event flow](../../../docs/architecture/SYSTEM_ARCHITECTURE.md#mutation-events-and-notification-center). IDs: FR-08–10,13–14,19–20; NFR-01,04–05,08.
 
-## Prohibited practices
+## Workflow
 
-No unsafe DB/Kafka dual writes, exactly-once DB-to-browser claims, early offset acknowledgment, endless poison-event retry, sensitive fan-out payloads or Redis-as-durable-queue assumptions.
+1. Specify eventId, type, schemaVersion, occurredAt, resourceId, applicable resourceVersion, correlationId and a minimal safe typed payload. Separate event identity, aggregate version and recipient replay cursor.
+2. Map transaction and ordering scope. Commit business/audit/outbox atomically, then lease pending relay rows recoverably, publish by resource key with broker acknowledgment and mark published only afterward.
+3. Model crash after publish/before mark as duplicate publication. Enforce required relay order; a Kafka partition key cannot repair reversed concurrent DB publication. Define stale/gapped resource-version reconciliation.
+4. Commit consumer processed-event key and durable effects together before acknowledging offsets. Set the actual acknowledgment mode against selected Spring Kafka/broker versions; external effects require their own idempotency contract. Notification uniqueness is recipient/event/kind.
+5. Classify transient versus permanent/schema failures, cap retry/backoff, and define dead-letter metadata, retention, alerting and authorized idempotent replay. Preserve enough context to diagnose without sensitive payloads.
+6. Separate processing groups from connection fan-out: consumer groups load-balance, Redis wake-ups are lossy hints, and durable scans/history reconcile missed instance notifications. Instrument outbox age, lag, attempts and commit-to-delivery segments.
 
-## Review checklist
+## Decisions and failure handling
 
-- Are crash windows, ordering/dedupe, schema evolution and replay policy documented/tested?
-- Does Kafka/Redis loss delay recoverable work rather than silently lose durable notification history?
+If ack mode, relay leases/order, retry budget or schema policy is unresolved, propose alternatives and test gates; do not freeze a library default. On broker loss retain pending durable intent; on poison events bound retries and expose recovery. No dual-write shortcut, early offset acknowledgment, endless poison retry or exactly-once DB-to-browser claim.
 
-## Acceptance criteria
+## Verification
 
-Persistent tests cover relay/consumer crashes, duplicates, backlog, schema errors and dropped wake-ups with one logical notification and actual telemetry. Documentation provides these acceptance cases with runtime status pending. Execute only work authorized by the user's task. Foundation documentation does not imply application implementation or deployment permission.
+Exercise PostgreSQL/Kafka relay/consumer crash windows, duplicates, reordered/stale versions, poison schemas, lost Redis hints and backlog restart. Assert one logical durable recipient effect, not one network delivery.
+
+## Output contract
+
+Return envelope/version contract, DB/broker/consumer commit boundaries, ordering/ack decisions, retry/DLQ/replay plan, telemetry and actual crash/dedupe evidence.
+
+## Acceptance and review
+
+- A crash/duplicate cannot lose durable intent or create duplicate logical notification state.
+- Failures reach a bounded observable recovery path; ordering and acknowledgment are explicit and tested against selected infrastructure or marked pending.

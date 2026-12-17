@@ -27,14 +27,15 @@ Subchapter labels 00.1/00.2 below identify the observed requirements/roadmap del
 | 00.3 review corrections | [.gitignore](../.gitignore), [.java-version](../.java-version), [CONTRIBUTING](../CONTRIBUTING.md) | Ignore rules/Java 21 hint in `6107ea1`; branch workflow in the standards commit; local IDE files preserved |
 | 00.4 standards and governance | [AGENTS](../AGENTS.md), [CONTRIBUTING](../CONTRIBUTING.md), [SECURITY](../SECURITY.md), [engineering](ENGINEERING_STANDARDS.md), [testing](TESTING_STRATEGY.md), this ledger, [PR template](../.github/pull_request_template.md) | Authored for the commit introducing this ledger on `feature/00.4-engineering-standards`; human review/merge pending; no CI workflow configured |
 | 00.4 reusable skills | Twelve linked skills in [AGENTS](../AGENTS.md), under `.agents/skills/` | Included in the standards commit; metadata/content validation recorded below; no application automation implied |
+| 00.4.1 skill workflows V2 | [Skill guide](AGENT_SKILLS.md), 14 entrypoints, review/ADR resources and [documentation tooling](../tools/docs/README.md) | Refactored/authored and locally checked; final publication approved; no application/runtime verification |
 | Chapter 00 overall | Above deliverables | In progress; no foundation completion/tag or human approval claimed |
 | Chapters 01–30 | [Roadmap](ROADMAP.md) | Planned; no application/build/test/CI/infrastructure implementation |
 
-## Git dependency and publication snapshot
+## Historical 00.3/00.4 Git dependency and publication snapshot
 
 Before publication, `feature/00.3-architecture-design` was at `aa7a6a9`, incorrectly tracking the foundation upstream, and both subchapters were uncommitted. The user's subsequent instruction explicitly authorized separate commits and feature-branch pushes. `git ls-remote --heads origin` and `git fetch --no-tags origin` confirmed foundation `aa7a6a9` and main `8a8a6ed`, with neither feature branch present before publication. GitHub PR/protection settings were not inspected.
 
-Architecture commit `6107ea19872475f445dd53add0988b1e2a3fcef3` has parent `aa7a6a9` and was pushed successfully to `origin/feature/00.3-architecture-design`, correcting its upstream. The current standards branch was created directly from that architecture commit. The commit introducing this ledger adds only standards/governance, skills and their cross-links; its hash is obtained from Git after creation rather than embedded circularly in its own contents. The final publication report records the standards push result and remote-hash verification.
+Architecture commit `6107ea19872475f445dd53add0988b1e2a3fcef3` has parent `aa7a6a9` and was pushed successfully to `origin/feature/00.3-architecture-design`, correcting its upstream. The then-current standards branch was created directly from that architecture commit. The commit introducing this ledger added only standards/governance, skills and their cross-links; it was published as `806faf2dffef9a30abf59f25f1c6f6e2e3d8b7c0`. The publication report verified matching origin hashes and upstreams for both branches. This is historical publication evidence, not permission to publish 00.4.1.
 
 Intended merges into main, in order: foundation baseline, then 00.3 architecture, then 00.4 standards. Each descendant targets its parent for stacked review and is retargeted/diff-checked after that parent merges. Full parent/base rules are in [CONTRIBUTING](../CONTRIBUTING.md). Commit/push authorization does not imply architecture/security approval or chapter completion. No PR, merge, release tag, force-push or history rewrite is authorized/performed by this publication task.
 
@@ -59,6 +60,139 @@ The default sandbox could not create `.agents/` directories; a scoped approved w
 The approved publication validates the **Git index**, not just files in the checkout: each relative reference must exist in that commit's staged tree. The architecture commit passed with seven changed paths, eight Markdown files and 32 index-only relative links. The standards commit preparation passed with 23 changed paths, 27 Markdown files, 199 index-only relative links and all twelve skill metadata/required-section checks. Both trees preserve the 30 unique requirement rows and all six Mermaid diagrams parsed from index-exported content.
 
 Staged whitespace, explicit file scope and targeted credential-signature checks passed with no matches; this is not a full secret scanner or runtime security test. No IDE files, environment secrets, dependencies, temporary validation tools or generated reports were staged. The architecture push succeeded and configured its matching upstream. The final task report records the standards commit hash, push outcome and direct origin-ref/ancestry verification; those operations occur after this commit's contents are prepared. Both subchapters still require human design/security review and ancestor-first merge; application capabilities remain planned.
+
+## Chapter 00.4.1 — AI Agent Skills Engineering V2
+
+Branch: `feature/00.4.1-agent-skills-v2`, created without upstream from verified
+`806faf2dffef9a30abf59f25f1c6f6e2e3d8b7c0`. Initial tree/index were clean. Local refs,
+worktree/stash inspection and `git ls-remote --heads origin` showed no 00.5 work on
+2026-12-17. Existing 00.3/00.4/main refs and commits are preserved. The user explicitly
+withheld commit/push/merge/tag/history-rewrite approval during initial authoring; V2
+changes were then local and unstaged. Subsequent publication approval is recorded below. Later 00.5 work must preserve the approved parent chain or integrate it through
+a separately authorized normal change, as described in [CONTRIBUTING](../CONTRIBUTING.md).
+
+Implemented **documentation tooling**: twelve skills refactored into scoped execution
+workflows, ci-release and observability-performance added, four concrete ADR/review
+resources, and deterministic validator scripts/fixtures. Repository governance/phase
+guards are centralized in AGENTS. No application services, application suites, CI
+workflows or infrastructure were implemented. Existing requirements, stack, three
+architecture documents, Java hint, root ignore file and local IDE files are byte-identical
+to the pre-change snapshot.
+
+Initial V2 local commands/results (2026-12-17; superseded by final corrections below):
+
+| Command / inspection | Actual result |
+|---|---|
+| `npm install --package-lock-only --ignore-scripts --offline --cache /private/tmp/react-lab-docs-npm-cache` in tools/docs | Created/updated tooling-only lockfile using cached registry data; the initial Node-24-only engine bound warned on local Node 26, then was corrected to the documented 24/26 tooling range and rerun successfully. This does not change the application Node candidate. |
+| `npm ci --ignore-scripts --offline --cache /private/tmp/react-lab-docs-npm-cache` in tools/docs | Installed 158 pinned doc-tool packages locally; node_modules ignored, no package lifecycle scripts executed. Offline npm output is not a full security scan. |
+| `/private/tmp/react-lab-00.4-validation/bin/python tools/docs/validate.py --root .` | Passed Markdown links/anchors/fences, 30 unique requirement rows, 14 manifests/workflow structures, six Mermaid diagrams, 40 ignore assertions and seven declared route compositions; no findings. |
+| `/private/tmp/react-lab-00.4-validation/bin/python -m unittest discover -s tools/docs/tests -v` | 25 tests passed, no skips; includes malformed links/metadata/fences, traceability loss, ignore negation/global-exclude isolation, real Mermaid rejection and CLI 0/1/2 exit behavior. |
+| Installed skill-creator `quick_validate.py` function over all skill folders | All 14 passed the additional installed format validator; no upstream skills-ref certification is claimed. |
+| Manual routing exercises in AGENT_SKILLS.md | Seven primary/supporting selections walked through workflow handoffs plus three near misses; structural fixture check passed. Not an automatic model-routing benchmark or application test. |
+| Preservation/Git review | 13 baseline/IDE files checked byte-identical; HEAD remains `806faf2`; no staged changes, commit, push, merge, tag or history rewrite. New tools/resources are local source; generated dependencies/bytecode remain ignored. |
+
+Environment: Python 3.14.7 with PyYAML 6.0.5 in the existing isolated temporary venv;
+Node 26.8.2, npm 12.0.2, Mermaid 11.17.2 and jsdom 27.4.0. Maintained commands and clean
+setup dependencies are documented in tools/docs/README.md; no hard-coded temporary path
+is required by the validators. An initial Mermaid fixture failed because macOS temporary
+paths were not canonicalized; the runner was fixed and the fixture rerun successfully.
+Malformed URL diagnostics and quoted Mermaid handling were also exercised before final
+validation. Syntax parsing is not a rendered visual review. External URLs are not fetched
+by the validators, and the supported Markdown subset is explicit in the tooling guide.
+
+Review findings addressed: repeated broad context/phase guards, missing primary/support
+boundaries, absent ordered failure/verification/output workflows and temporary-only
+validation. Code-review and security-review now have distinct ownership, a shared
+severity/evidence rubric and actionable file/line/impact/recommendation/verification
+formats. No runtime/security/performance assurance is claimed by these instructions.
+
+Discovery: this active session lists the original twelve skills. Both new SKILL.md files
+were explicitly read through the same file tooling; their automatic refreshed catalog
+discovery remains unverified. Manual name/path loading is documented in AGENTS and the
+skill guide. Existing catalog metadata may also be stale until the integration refreshes.
+
+Initial readiness for 00.5: V2 was ready for human review and planning, not yet approved/published
+or chapter-complete. No 00.5 scope is defined in the top-level roadmap; define it before
+implementation. Exact toolchain pins for the application, transport/CSRF/revocation,
+retention, outbox/replay, CI enforcement and hosting remain the ADR decisions below.
+
+## Chapter 00.4.1 — Final review corrections
+
+The user reports that the V2 architecture passed foundation review with no Critical or
+High findings. This correction pass addresses the listed Medium/Low findings only; that
+review statement does not authorize commit, push, merge, tag or history rewriting.
+Historical pre-publication branch/session evidence remains here: work was on `feature/00.4.1-agent-skills-v2`, with
+HEAD still at `806faf2dffef9a30abf59f25f1c6f6e2e3d8b7c0` and no upstream. Earlier
+catalog observations and the original publication instruction are historical, not
+evergreen agent rules. No application or infrastructure changes are introduced.
+
+Corrections made:
+
+- AGENTS no longer embeds temporary branches, hashes, earlier-task permissions or a
+  particular session's catalog. It retains phase guards, scoped authorization, routing
+  and explicit manual name/path SKILL.md loading when metadata is absent/stale.
+- Fourteen static scenarios now cover all fourteen primary skills. The validator checks
+  each expected AGENTS catalog link exactly once, target/identifier consistency and
+  explicit support references against Composition. Heading case/level/emphasis,
+  list/table presentation and plain versus inline-code known names are not required to
+  match one brittle string. Missing/duplicate/unknown/inconsistent references fail.
+- System-design names `docs/architecture/adr/NNNN-short-name.md` and the existing ADR
+  template; React names products/notifications/collaboration/preferences and shared;
+  database guidance requires `spring.jpa.open-in-view=false`, transaction-bound fetch
+  and DTO mapping, and no late lazy loading/SQL during serialization.
+- All fourteen skill files use normalized heading spacing; corrected headings are
+  CI & Release, SSE Development, WebSocket Development and Observability & Performance.
+- Unit/adversarial tests fail once in module preflight when required PyYAML, Git, Node
+  or pinned Node packages are unavailable/incompatible. They show setup commands and
+  never silently skip mandatory coverage. Child Python commands use the active venv.
+
+Actual validation (2026-12-17):
+
+| Command / check | Actual result |
+|---|---|
+| Venv Python: `tools/docs/validate.py --root .` | Passed: 35 Markdown files, 218 parsed link destinations with local targets/anchors checked, 30 FR/NFR rows, 14/14 metadata/structures, six Mermaid diagrams, 40 ignore assertions, 14/14 primary coverage and the complete AGENTS routing catalog/Composition checks. |
+| Venv Python: `-m unittest discover -s tools/docs/tests -v` | 44 tests passed, zero skips. Includes adversarial missing/duplicate/unknown/inconsistent references, formatting variations, malformed route shapes and dependency failures. |
+| Missing dependency exercises | Real child runs without site-packages/PyYAML and without Node returned failing setup results before any tests (`Ran 0 tests`), with pip/npm instructions. Missing Git and pinned-package preflight errors were also exercised; no successful/skipped result was substituted. |
+| Clean dependency setup | Exported eligible source into `/private/tmp/react-lab-review-lv3snqbl/checkout`, initialized only that disposable Git fixture, created a fresh sibling venv and installed `PyYAML==6.0.5` from requirements.txt. No existing venv/site-packages or node_modules was copied. |
+| `npm ci --ignore-scripts --prefix tools/docs` in the clean fixture | Installed 158 pinned packages from the lockfile, using an explicit local npm cache/offline environment. No lifecycle scripts ran; no project dependency/lockfile changes were needed. |
+| Clean-fixture venv Python: `tools/docs/validate.py --root .` and `-m unittest discover -s tools/docs/tests -v` | Full validator passed and all 44 tests passed without skips. Same source rules and lockfiles; no application code or runtime services involved. |
+
+Fresh-environment Python: `/private/tmp/react-lab-review-lv3snqbl/venv/bin/python`.
+Versions remain Python 3.14.7, PyYAML 6.0.5, Node 26.8.2, npm 12.0.2, Mermaid 11.17.2
+and jsdom 27.4.0. The temporary fixture is verification evidence, not a maintained path
+dependency. Reusable setup instructions remain in tools/docs/README.md.
+
+Remaining limits: routing checks declared static contracts, not live agent execution or
+implicit-selection accuracy. External URLs, renderer-specific Markdown beyond the
+documented subset and diagram visual rendering are not checked. Associations/transactions
+are workflow requirements, not tested application behavior; the application does not
+exist. Pending architecture/toolchain/hosting ADRs remain unchanged. All corrections and
+the earlier V2 deliverables were unstaged and uncommitted at the end of the correction
+pass; no commit, push, merge, tag or history rewrite occurred during that pass.
+
+## Chapter 00.4.1 — Final publication authorization
+
+On 2026-12-17 the user approved the final V2 changes, the commit message
+`refactor(agents): finalize skill workflows and validation`, pushing the matching feature
+branch and then creating `feature/00.5-foundation-review` from the verified latest remote
+V2 checkpoint. Main merges, release tags and history rewriting remain unauthorized.
+Pre-publication origin heads contain the prior foundation/00.3/00.4 checkpoints and main;
+no V2 or 00.5 remote branch exists at that inspection. The V2 parent remains `806faf2`.
+
+Final working-tree validation using the isolated venv ran
+`python tools/docs/validate.py --root .` successfully: 35 Markdown files, 218 destinations,
+30 requirement IDs, 14 skills, six Mermaid diagrams, 40 ignore assertions and 14 primary
+routing cases with catalog/Composition consistency. `python -m unittest discover -s
+tools/docs/tests -v` passed all 44 tests without skips, including dependency/adversarial
+checks. These are documentation/tooling checks, not application or live-agent tests.
+
+Publication preparation reviews the explicit staged file list, whitespace, source scope
+and targeted credential signatures, then exports the index to an isolated Git fixture
+and reruns both commands against that exact source tree. The publication task report
+records their actual results, commit hash, matching origin ref/upstream, clean status
+and dependent branch creation after remote verification. This ledger is prepared before
+the commit and therefore does not claim that the subsequent push has already succeeded.
+The foundation review branch introduces no application scope or implied chapter completion.
 
 ## Outstanding decisions and next gates
 
