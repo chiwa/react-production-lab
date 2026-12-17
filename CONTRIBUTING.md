@@ -1,6 +1,6 @@
 # Contributing
 
-Status: Chapter 00.4 authored standards, submitted through the feature-branch publication workflow below; human review and merge remain pending. The application, application build scripts and CI do not yet exist; documentation validation tooling is available. Use English for documentation, identifiers, commit messages and review; the planned UI supports Thai and English. Read [AGENTS.md](AGENTS.md), [requirements](docs/REQUIREMENTS.md), [engineering standards](docs/ENGINEERING_STANDARDS.md) and [testing strategy](docs/TESTING_STRATEGY.md).
+Status: foundation accepted and integrated through [PR #1](https://github.com/chiwa/react-production-lab/pull/1); final completion evidence and tagging follow the release gates. Earlier publication snapshots below are historical. The application, application build scripts and CI do not yet exist; documentation validation tooling is available. Use English for documentation, identifiers, commit messages and review; the planned UI supports Thai and English. Read [AGENTS.md](AGENTS.md), [requirements](docs/REQUIREMENTS.md), [engineering standards](docs/ENGINEERING_STANDARDS.md) and [testing strategy](docs/TESTING_STRATEGY.md).
 
 ## Prepare a change
 

@@ -1,6 +1,6 @@
 # Development Roadmap
 
-Status: proposed; no implementation chapter is complete. Requirements: [Master Requirements](REQUIREMENTS.md).
+Status: accepted foundation roadmap; no application implementation chapter is complete. Requirements: [Master Requirements](REQUIREMENTS.md).
 One chapter = one focused feature branch, reviewed PR, acceptance evidence and tag after merge. Dependencies are ordered below; parallel work requires an explicit dependency review.
 
 | Chapter | Deliverable | Acceptance evidence | Requirements |

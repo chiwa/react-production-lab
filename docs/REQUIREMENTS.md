@@ -1,6 +1,6 @@
 # Master Requirements
 
-Status: proposed baseline for human review. All requirements are planned, not implemented.
+Status: accepted foundation baseline, integrated through [PR #1](https://github.com/chiwa/react-production-lab/pull/1). All application requirements remain planned, not implemented.
 Project: React Production Lab — One Page. One Domain. Real-world Engineering.
 
 ## 1. Purpose and scope

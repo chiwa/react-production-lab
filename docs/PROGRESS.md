@@ -21,15 +21,15 @@ Subchapter labels 00.1/00.2 below identify the observed requirements/roadmap del
 | Deliverable | Observed evidence | Status / remaining gate |
 |---|---|---|
 | Bootstrap | `8a8a6ed` on local `main`/`origin/main` | Repository initialized; no app scaffold |
-| 00.1 requirements | `f110cf4`, [REQUIREMENTS](REQUIREMENTS.md) | Authored/committed on unmerged foundation baseline; baseline human review pending |
-| 00.2 roadmap | `aa7a6a9`, [ROADMAP](ROADMAP.md) | Authored/committed on unmerged foundation baseline; merge/approval pending |
-| 00.3 architecture | `6107ea1`: [Stack](TECH_STACK.md), [feature matrix](FEATURE_MATRIX.md), [system](architecture/SYSTEM_ARCHITECTURE.md), [security](architecture/SECURITY_ARCHITECTURE.md), [UI](architecture/UI_DESIGN.md) | Authored, committed and pushed to its feature branch; human design/security review and merge pending |
+| 00.1 requirements | `f110cf4`, [REQUIREMENTS](REQUIREMENTS.md) | Human-accepted foundation baseline, integrated through PR #1; runtime criteria remain planned |
+| 00.2 roadmap | `aa7a6a9`, [ROADMAP](ROADMAP.md) | Human-accepted roadmap, integrated through PR #1; application chapters remain planned |
+| 00.3 architecture | `6107ea1`: [Stack](TECH_STACK.md), [feature matrix](FEATURE_MATRIX.md), [system](architecture/SYSTEM_ARCHITECTURE.md), [security](architecture/SECURITY_ARCHITECTURE.md), [UI](architecture/UI_DESIGN.md) | Foundation design deliverables human-accepted and integrated through PR #1; runtime/ADR acceptance remains pending |
 | 00.3 review corrections | [.gitignore](../.gitignore), [.java-version](../.java-version), [CONTRIBUTING](../CONTRIBUTING.md) | Ignore rules/Java 21 hint in `6107ea1`; branch workflow in the standards commit; local IDE files preserved |
-| 00.4 standards and governance | [AGENTS](../AGENTS.md), [CONTRIBUTING](../CONTRIBUTING.md), [SECURITY](../SECURITY.md), [engineering](ENGINEERING_STANDARDS.md), [testing](TESTING_STRATEGY.md), this ledger, [PR template](../.github/pull_request_template.md) | Authored for the commit introducing this ledger on `feature/00.4-engineering-standards`; human review/merge pending; no CI workflow configured |
+| 00.4 standards and governance | [AGENTS](../AGENTS.md), [CONTRIBUTING](../CONTRIBUTING.md), [SECURITY](../SECURITY.md), [engineering](ENGINEERING_STANDARDS.md), [testing](TESTING_STRATEGY.md), this ledger, [PR template](../.github/pull_request_template.md) | Committed at `806faf2`, human-accepted and integrated through PR #1; no application CI configured |
 | 00.4 reusable skills | Original twelve skills at `806faf2`; current fourteen-skill catalog in [AGENTS](../AGENTS.md) | Historical standards checkpoint retained; V2 supersedes the entrypoints without implying application automation |
 | 00.4.1 skill workflows V2 | `37cd5c9`: [skill guide](AGENT_SKILLS.md), 14 entrypoints, review/ADR resources and [documentation tooling](../tools/docs/README.md) | Committed/pushed with matching upstream, directly reverified for 00.5; user reports final review passed with zero outstanding findings; no runtime verification |
-| 00.5 foundation final review | [Review/PR/merge plan](FOUNDATION_REVIEW.md), [Chapter 01 preparation](CHAPTER_01_PLAN.md), portfolio README and consistency corrections | Locally prepared; publication/merge/tag approval pending; validation evidence below |
-| Chapter 00 overall | Above deliverables | In progress; no foundation completion/tag or human approval claimed |
+| 00.5 foundation final review | [Review/PR/merge plan](FOUNDATION_REVIEW.md), [Chapter 01 preparation](CHAPTER_01_PLAN.md), portfolio README and consistency corrections | Committed at `2f08fd0`, integrated through PR #1; completion evidence and final tag gate below |
+| Chapter 00 overall | Above deliverables | Human-accepted and merged via PR #1; final reviewed completion evidence and annotated-tag verification gate below |
 | Chapters 01–30 | [Roadmap](ROADMAP.md) | Planned; no application/build/test/CI/infrastructure implementation |
 
 ## Historical 00.3/00.4 Git dependency and publication snapshot
@@ -305,3 +305,54 @@ Final pre-publication working-tree commands executed successfully: isolated venv
 `-m unittest discover -s tools/docs/tests -v` (44/44 passed, zero skips). The same pinned
 documentation-tool environment was used. Staged source will be independently exported
 and validated before committing; its actual result is included in the PR evidence.
+
+## Chapter 00 — Completion evidence after integration
+
+Date: 2026-12-17. [PR #1 — Chapter 00 — Project Foundation](https://github.com/chiwa/react-production-lab/pull/1)
+merged source `2f08fd09356dde3c40624bbc6fcac4737cf43800` using Create a merge commit:
+`a9629d2590db85c0cc3c577745f0903230fbe592`. Main was pulled with `git pull --ff-only origin main`.
+`git merge-base --is-ancestor` passed for `f110cf4`, `aa7a6a9`, `6107ea1`, `806faf2`,
+`37cd5c9` and `2f08fd0`; all original identities and historical branches are preserved.
+Main matched origin, had two merge parents and a clean working tree before this evidence
+branch was created. No squash/rebase/force-push, branch deletion or policy change occurred.
+
+Before merging, GitHub reported PR clean/mergeable, no requested reviewers, no submitted
+reviews or unresolved threads, zero check runs and zero statuses. The combined status
+was pending solely with an empty status set; no CI run is called passing. Main reported
+protection disabled/required checks empty and repository/parent rulesets were empty.
+Merge commits were allowed. The detailed protection endpoint was unavailable to the
+integration (403); no unread administration fields are asserted. User approval of the
+foundation deliverables and conditional merge/release is explicit in the task; no GitHub
+approval was invented or submitted as a substitute. No required gate was bypassed.
+
+| Verified source | Commands actually run | Actual result |
+|---|---|---|
+| Approved 00.5 working tree and isolated staged export | Venv Python `tools/docs/validate.py --root .`; `-m unittest discover -s tools/docs/tests -v`; `git diff --cached --check`; source/path/signature review | Validators passed, 44/44 tests with zero skips; eight Markdown paths only. No generated/dependency/IDE/application artifacts or targeted credential matches. |
+| Pulled main at `a9629d2` | Same full validator and unit suite; `git status --porcelain`; merge-parent and ancestry assertions | Exit 0: 37 Markdown files, 259 destinations, 30 requirement rows, 14 manifests/routes, eight Mermaid diagrams, 40 ignore assertions; 44/44 tests, zero skips; clean tree and all six ancestors verified. |
+
+Environment remains Python 3.14.7/PyYAML 6.0.5 in the isolated venv, Node 26.8.2,
+npm 12.0.2, Mermaid 11.17.2/jsdom 27.4.0. Exact Python executable used:
+`/private/tmp/react-lab-review-lv3snqbl/venv/bin/python`. Temporary export/script paths
+are local verification aids, not maintained dependencies; setup remains in tools/docs.
+The earlier preservation-script comparison failed in this later session because the
+ignored IDE workspace changed externally between sessions; no IDE file was staged or
+restored. A new release-start snapshot preserved current local work, and staged-source
+validation excluded all IDE content. Targeted signature checks are not a full secret
+scanner; no historical-object audit, runtime test, live-agent evaluation or CI run is claimed.
+
+This completion update follows the repository review workflow on a separate documentation
+branch/PR, not a direct edit/push to main. It records human foundation acceptance and
+successful integration/post-merge validation, updates stale acceptance status text, and
+keeps all future application/ADR gates. After its reviewed merge, revalidate final main,
+confirm clean status, create/push the annotated `chapter-00` tag on that exact approved
+main SHA and verify the peeled remote ref. The evidence PR's final record and task report
+will identify its merge SHA, final validation and tag object/target; no self-referential
+hash or future tag success is asserted in this source entry.
+
+Acceptance state: foundation deliverables accepted and integrated; completion evidence
+prepared for review; final-main verification and annotated release-checkpoint verification
+are the remaining execution gates. `chapter-00` is a documentation foundation checkpoint,
+not a deployed application release. All FR runtime capabilities remain planned.
+Chapter 01 requires explicit implementation scope/phase authorization, compatible locked
+versions, actual Java 21/Maven and React/TypeScript builds and meaningful smoke tests as
+specified in CHAPTER_01_PLAN. It has not started.

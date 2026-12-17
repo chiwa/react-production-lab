@@ -1,6 +1,6 @@
 # Engineering Standards — Chapter 00.4
 
-Status: proposed project standards authored for Chapter 00.4 feature-branch publication. These rules guide future implementation; no application, build, quality gate or runtime control exists yet. Human design/security approval remains pending. Baseline: [requirements](REQUIREMENTS.md), [roadmap](ROADMAP.md), [feature matrix](FEATURE_MATRIX.md), [stack](TECH_STACK.md), [system](architecture/SYSTEM_ARCHITECTURE.md), [security](architecture/SECURITY_ARCHITECTURE.md) and [UI](architecture/UI_DESIGN.md).
+Status: foundation standards accepted and integrated through [PR #1](https://github.com/chiwa/react-production-lab/pull/1). These rules guide future implementation; no application, build, quality gate or runtime control exists yet. Runtime implementation decisions still require their applicable ADR/design/security gates. Baseline: [requirements](REQUIREMENTS.md), [roadmap](ROADMAP.md), [feature matrix](FEATURE_MATRIX.md), [stack](TECH_STACK.md), [system](architecture/SYSTEM_ARCHITECTURE.md), [security](architecture/SECURITY_ARCHITECTURE.md) and [UI](architecture/UI_DESIGN.md).
 
 ## Design and code boundaries
 
