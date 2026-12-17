@@ -9,7 +9,8 @@ through one authenticated product-management workspace. The objective is to demo
 clear architecture, secure boundaries, recoverable workflows and evidence-based delivery
 in a deliberately small domain.
 
-**Current status:** Chapter 00 foundation final review. Architecture, engineering standards,
+**Current status:** Chapter 00 foundation accepted and merged; Chapter 01 is planned.
+Architecture, engineering standards,
 14 agent workflows and documentation validators exist. All application capabilities below
 are **planned**; there is no runnable application, application CI or deployment yet.
 [Progress and acceptance evidence](docs/PROGRESS.md) distinguish local validation from
@@ -124,7 +125,8 @@ Planned in owning chapters: `frontend/`, `backend/`, `infrastructure/`, `tests/`
 The [31-chapter roadmap](docs/ROADMAP.md) progresses through runnable platform (01–03),
 secure CRUD (04–12), asynchronous processing (13–16), real-time collaboration (17–20),
 resilient UX (21–24) and operational/release quality (25–30). Chapter 00 final review is
-local preparation; merge and `chapter-00` tagging remain gated. The
+accepted and integrated through [PR #1](https://github.com/chiwa/react-production-lab/pull/1);
+completion evidence and the final `chapter-00` checkpoint follow the release gates. The
 [foundation review and PR plan](docs/FOUNDATION_REVIEW.md) and
 [Chapter 01 preparation](docs/CHAPTER_01_PLAN.md) define the immediate handoff.
 

@@ -99,7 +99,7 @@ Use parameterized JPA/SQL, server validation and sort allowlists. Security heade
 
 ## Acceptance and unresolved policy
 
-Design acceptance requires visible Boot-to-Keycloak discovery/JWKS in diagrams, complete JWT checks, role-plus-attribute rules, explicit stream-expiry enforcement, and SEND/SUBSCRIBE plus existing-subscriber protection. These are documented here; human security approval remains pending.
+Design acceptance requires visible Boot-to-Keycloak discovery/JWKS in diagrams, complete JWT checks, role-plus-attribute rules, explicit stream-expiry enforcement, and SEND/SUBSCRIBE plus existing-subscriber protection. These are documented here and accepted as foundation deliverables through [PR #1](https://github.com/chiwa/react-production-lab/pull/1); runtime security acceptance and unresolved ADR approvals remain pending.
 
 Runtime acceptance requires positive/negative Robot API and Browser tests with Admin/Manager/Viewer across two branches and at least two recipients. Include tampered/wrong-issuer/wrong-audience/expired/unknown-key tokens, key rotation, identity outage, cursor forgery, replay, missing/expired CONNECT, unauthorized SEND/SUBSCRIBE, membership revocation during open connections and logout cleanup. Test lower-level SSE/WS behavior with integration helpers where UI tests cannot observe it. Publish genuine redacted reports and remediation findings.
 

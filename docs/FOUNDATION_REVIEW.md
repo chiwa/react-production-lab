@@ -58,8 +58,9 @@ Origin has no 00.5 branch or release tag at inspection. No commits/refs were mod
   [implementation preparation plan](CHAPTER_01_PLAN.md).
 - [x] User acceptance of the foundation deliverables recorded, conditional on successful
   final verification and repository merge requirements; no runtime assurance implied.
-- [ ] Approved publication, reviewed merge and post-merge validation completed.
-- [ ] Final main progress/release note and separately approved `chapter-00` tag verified.
+- [x] Approved publication, merge through PR #1 and post-merge validation completed.
+- [x] Post-merge completion evidence prepared for its own documentation PR.
+- [ ] Final evidence PR merged, final main revalidated and annotated `chapter-00` tag verified.
 
 Actual local validation commands, counts and evidence limits are recorded in
 [PROGRESS](PROGRESS.md#chapter-005--foundation-final-review).
@@ -67,7 +68,7 @@ The unchecked items prevent claiming Chapter 00 complete. Runtime builds, Robot,
 container integration, scans and performance tests are not applicable to this docs-only
 change and remain planned application acceptance, not passing checks or waivers.
 
-## Proposed final PR
+## Historical final PR preparation
 
 Prepare the following as a GitHub PR after explicit publication approval; **no PR has
 been created or posted by this task**. Review the full diff against main, including the
@@ -107,7 +108,7 @@ undone, review a merge-revert and its effect on future reintroduction; never res
 main or move an existing tag. `chapter-00` denotes a foundation documentation checkpoint,
 not a deployable application release.
 
-## Proposed merge strategy
+## Approved integration strategy
 
 Recommended **only after human approval**: consolidate into the single final PR above and
 use **Create a merge commit**. All foundation tips are ancestors of V2, so one reviewed
@@ -129,7 +130,7 @@ verify its remaining diff contains only its own work. Do not combine this approa
 merging the same cumulative PR afterward. Never squash an ancestor and then blindly
 retarget a descendant, which can reintroduce already-reviewed changes.
 
-## Proposed commands and approval gates
+## Publication runbook and approval gates
 
 These commands are a **future runbook**, not executed by this task. Obtain approval for
 commit/push first, then publication/merge/tag as applicable. From the repository root:
@@ -207,3 +208,24 @@ PR under the same requirements, merge without rewriting ancestors, then validate
 main and create the annotated `chapter-00` tag. The final task report and evidence-PR
 record will identify the final main SHA and remote tag verification; no self-referential
 commit/tag hash is invented in this pre-publication document.
+
+## Post-merge completion evidence
+
+[PR #1 — Chapter 00 — Project Foundation](https://github.com/chiwa/react-production-lab/pull/1)
+merged using Create a merge commit. Source `2f08fd09356dde3c40624bbc6fcac4737cf43800`
+was integrated as `a9629d2590db85c0cc3c577745f0903230fbe592`, preserving the six original
+foundation commits and historical feature branches. No squash/rebase/force-push, settings
+change or fabricated GitHub review occurred. User acceptance is the human approval source;
+GitHub review submissions and requested reviewers were empty, and no required check or
+ruleset policy was configured. PR mergeability was true/clean with no unresolved threads,
+zero check runs and zero statuses. The zero-status combined state was pending, not an
+executing or passing CI job.
+
+On pulled main at `a9629d2`, clean status and the two merge parents were verified, all six
+foundation commits passed ancestry checks, the full documentation validator passed
+(37 Markdown files, 259 destinations, 30 requirements, 14 skills/routes, eight diagrams,
+40 ignore assertions), and all 44 tests passed without skips. Commands and environment
+are recorded in PROGRESS. This separate evidence update is reviewed through a normal PR
+before the final annotated tag. Its merge, final-main revalidation and tag verification
+are reported in the evidence PR/task outcome; the tag is not claimed already created here.
+All runtime capabilities and Chapter 01 implementation remain planned.
