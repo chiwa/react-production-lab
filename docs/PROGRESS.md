@@ -26,8 +26,9 @@ Subchapter labels 00.1/00.2 below identify the observed requirements/roadmap del
 | 00.3 architecture | `6107ea1`: [Stack](TECH_STACK.md), [feature matrix](FEATURE_MATRIX.md), [system](architecture/SYSTEM_ARCHITECTURE.md), [security](architecture/SECURITY_ARCHITECTURE.md), [UI](architecture/UI_DESIGN.md) | Authored, committed and pushed to its feature branch; human design/security review and merge pending |
 | 00.3 review corrections | [.gitignore](../.gitignore), [.java-version](../.java-version), [CONTRIBUTING](../CONTRIBUTING.md) | Ignore rules/Java 21 hint in `6107ea1`; branch workflow in the standards commit; local IDE files preserved |
 | 00.4 standards and governance | [AGENTS](../AGENTS.md), [CONTRIBUTING](../CONTRIBUTING.md), [SECURITY](../SECURITY.md), [engineering](ENGINEERING_STANDARDS.md), [testing](TESTING_STRATEGY.md), this ledger, [PR template](../.github/pull_request_template.md) | Authored for the commit introducing this ledger on `feature/00.4-engineering-standards`; human review/merge pending; no CI workflow configured |
-| 00.4 reusable skills | Twelve linked skills in [AGENTS](../AGENTS.md), under `.agents/skills/` | Included in the standards commit; metadata/content validation recorded below; no application automation implied |
-| 00.4.1 skill workflows V2 | [Skill guide](AGENT_SKILLS.md), 14 entrypoints, review/ADR resources and [documentation tooling](../tools/docs/README.md) | Refactored/authored and locally checked; final publication approved; no application/runtime verification |
+| 00.4 reusable skills | Original twelve skills at `806faf2`; current fourteen-skill catalog in [AGENTS](../AGENTS.md) | Historical standards checkpoint retained; V2 supersedes the entrypoints without implying application automation |
+| 00.4.1 skill workflows V2 | `37cd5c9`: [skill guide](AGENT_SKILLS.md), 14 entrypoints, review/ADR resources and [documentation tooling](../tools/docs/README.md) | Committed/pushed with matching upstream, directly reverified for 00.5; user reports final review passed with zero outstanding findings; no runtime verification |
+| 00.5 foundation final review | [Review/PR/merge plan](FOUNDATION_REVIEW.md), [Chapter 01 preparation](CHAPTER_01_PLAN.md), portfolio README and consistency corrections | Locally prepared; publication/merge/tag approval pending; validation evidence below |
 | Chapter 00 overall | Above deliverables | In progress; no foundation completion/tag or human approval claimed |
 | Chapters 01–30 | [Roadmap](ROADMAP.md) | Planned; no application/build/test/CI/infrastructure implementation |
 
@@ -194,6 +195,70 @@ and dependent branch creation after remote verification. This ledger is prepared
 the commit and therefore does not claim that the subsequent push has already succeeded.
 The foundation review branch introduces no application scope or implied chapter completion.
 
+## Chapter 00.5 — Foundation final review
+
+Scope authorized on 2026-12-17: consistency review, professional README, foundation
+acceptance evidence, Chapter 01 planning and final PR/merge preparation. No commit, push,
+PR posting, merge, tag, new skill or application implementation is authorized in this pass.
+The user reports V2 final approval with zero outstanding findings, 14/14 routing and 44/44
+tests. This review preserves that approved work rather than reopening its design.
+
+Git inspection started clean on `feature/00.5-foundation-review`, HEAD
+`37cd5c95d2e1778a4fe2ff742dfca7ab6ebc21e0`, identical to both local and origin V2 refs.
+Direct `git ls-remote --heads origin` confirmed foundation `aa7a6a9`, architecture
+`6107ea1`, standards `806faf2`, V2 `37cd5c9` and main `8a8a6ed`. Direct remote tag listing
+was empty. `git merge-base --is-ancestor` passed for each dependency edge; commit counts
+are 2, 1, 1, 1 and 0 from main through foundation/00.3/00.4/V2/00.5 respectively.
+V2 has its matching upstream; 00.5 remains local with no upstream. No refs were mutated.
+
+Reviewed requirements, roadmap, stack, three architecture docs, feature matrix, standards,
+testing strategy, all fourteen skill manifests, contribution/security policy and progress.
+One Low consistency finding (C-001 in the review plan) was resolved: stale bootstrap/no-test
+or historical-scope descriptions now distinguish existing documentation tooling from the
+planned application and recognize the defined 00.5 scope. No Critical/High/Medium findings,
+new architecture decisions or changes to approved skill/tool sources were needed.
+
+The README is a portfolio landing page with explicit planned status, all fourteen skills,
+transport/security boundaries, architecture diagram and documentation index. The final
+review includes a local PR draft, acceptance checklist and proposed cumulative merge-commit
+route preserving all ancestor identities, with the existing ancestor-first route as an
+alternative. GitHub PR inventory, protection/allowed merge methods and CI enforcement
+remain unverified. No PR was created. Chapter 01 recommendations remain NFR-06–08 scope:
+monorepo, locked React/TypeScript and Java 21/Boot builds with initial smoke foundations;
+no directories or application dependencies were initialized.
+
+Actual local acceptance on 2026-12-17 (working tree, including both new documents):
+
+| Command / check | Actual result |
+|---|---|
+| `/private/tmp/react-lab-review-lv3snqbl/venv/bin/python tools/docs/validate.py --root .` | Exit 0: 37 Markdown files, 259 parsed destinations with local targets/anchors checked, balanced fences, all 30 FR/NFR rows, 14 manifests/structures, eight Mermaid diagrams, 40 ignore assertions and 14/14 primary routing with AGENTS catalog/Composition consistency; zero findings. |
+| `/private/tmp/react-lab-review-lv3snqbl/venv/bin/python -m unittest discover -s tools/docs/tests -v` | Exit 0: all 44 unit/adversarial tests passed, zero skips; includes missing-dependency fail-fast behavior and missing/duplicate/unknown/inconsistent routing references. |
+| `git diff --check` and new-file whitespace review | Final exit 0. Initial check caught trailing spaces used for a README hard break; replaced with a blank line and rechecked successfully. |
+| `python3 /private/tmp/react-lab-005-review.py` | Exit 0: exactly eight Markdown paths (six tracked edits, two new), empty index, 45 other baseline files preserved byte-for-byte, including all 14 skills, tooling and local IDE files; all 47 eligible source files have no prohibited application/infra/IDE/generated paths or targeted credential signatures. |
+| Java consistency review | `.java-version` equals 21; stack, standards, backend/container skills and Chapter 01 plan agree on application development/build/test/runtime 21. No JDK build is claimed; Keycloak/vendor service runtime and local ignored IDE JDK are distinct. |
+| Manual documentation review | Planned status, source/evidence boundaries, transport responsibilities, review scope, requirement ownership and merge/rollback trade-offs checked. No approved technical decision changed. |
+
+Environment: Python 3.14.7, PyYAML 6.0.5 in the existing isolated venv; Node 26.8.2,
+npm 12.0.2, Mermaid 11.17.2 and jsdom 27.4.0. Dependencies/lockfiles unchanged; setup is
+maintained in tools/docs/README.md. Temporary paths above identify actual local evidence,
+not required repository configuration. The preservation script compares SHA-256 values
+with a pre-edit snapshot and checks source paths/signatures without printing credentials.
+
+Limits: this is working-tree validation, not staged-tree/CI execution; no files are staged.
+A future commit must validate its own index. Mermaid syntax parsing is not a rendered
+visual inspection; external links and unsupported Markdown constructs are not fetched or
+fully checked. Routing is static, not a live agent benchmark. Targeted credential checks
+are not a full secret scan or historical-object audit and do not read ignored secrets.
+No application build, runtime/Robot/infrastructure/security/load test was run. No CI,
+branch-protection enforcement, deployed service or production readiness is claimed.
+
+Readiness: locally reviewable foundation acceptance and Chapter 01 plan are prepared.
+Chapter 00 remains incomplete until human acceptance, approved publication/merge and final
+progress/tag gates. The intended tag is `chapter-00`; none exists or was created. No commit,
+push, merge, tag or history rewrite occurred, and no final PR was published. Final Git
+state is `feature/00.5-foundation-review` at `37cd5c9`, six modified/two untracked Markdown
+files and nothing staged; main and prior feature refs remain unchanged.
+
 ## Outstanding decisions and next gates
 
 | Decision / action | Owner chapter / required evidence |
@@ -210,3 +275,33 @@ The foundation review branch introduces no application scope or implied chapter 
 | Hosting/secrets/TLS, backups/restore, observability budgets and rollback | 26,30; reviewed ADRs and operational drills |
 
 AI assistance: documentation, local skills and review corrections were drafted with Codex using skill-creator guidance. Local validation and self-review are recorded as such; humans retain design/security acceptance and merge authority. No real credentials or customer data were used.
+
+## Chapter 00 — Final acceptance and publication authorization
+
+The user explicitly accepted all foundation deliverables, conditional on final validation
+and repository merge requirements, and authorized the exact 00.5 commit message
+`docs: finalize chapter 00 project foundation`, matching origin upstream, cumulative PR
+`Chapter 00 — Project Foundation`, merge-commit integration, reviewed post-merge completion
+evidence and the final annotated `chapter-00` tag only after all gates. No branch deletion,
+history rewriting, application implementation or fabricated approval is authorized.
+Earlier preparation-only permission/status statements above are historical.
+
+Pre-publication inspection reconfirmed the complete ancestry and the approved V2 base.
+GitHub reports no existing PRs, merge commits enabled and branch deletion disabled. Main
+reports protection disabled with no required status checks, and the ruleset list including
+parents is empty. The integration could not read the detailed protection endpoint (403);
+no claim is made about unread admin fields, and no protection setting was changed.
+PR-specific checks/reviews/mergeability remain to be inspected after publication.
+
+The local IDE workspace changed between sessions; it is ignored, preserved and excluded.
+Only the same eight approved Markdown paths are prepared for staging. Final validation
+and staged-export results are recorded in the publication report/PR before merge.
+Foundation acceptance is human-approved; publication, merge, post-merge validation and
+final tag are not claimed complete by this pre-commit entry. No runtime verification.
+
+Final pre-publication working-tree commands executed successfully: isolated venv Python
+`tools/docs/validate.py --root .` (37 Markdown files, 259 destinations, 30 FR/NFR rows,
+14 manifests/routes, eight Mermaid diagrams, 40 ignore assertions; zero findings) and
+`-m unittest discover -s tools/docs/tests -v` (44/44 passed, zero skips). The same pinned
+documentation-tool environment was used. Staged source will be independently exported
+and validated before committing; its actual result is included in the PR evidence.

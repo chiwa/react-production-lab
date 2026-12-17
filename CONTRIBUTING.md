@@ -1,6 +1,6 @@
 # Contributing
 
-Status: Chapter 00.4 authored standards, submitted through the feature-branch publication workflow below; human review and merge remain pending. The application, build scripts and CI do not yet exist. Use English for documentation, identifiers, commit messages and review; the planned UI supports Thai and English. Read [AGENTS.md](AGENTS.md), [requirements](docs/REQUIREMENTS.md), [engineering standards](docs/ENGINEERING_STANDARDS.md) and [testing strategy](docs/TESTING_STRATEGY.md).
+Status: Chapter 00.4 authored standards, submitted through the feature-branch publication workflow below; human review and merge remain pending. The application, application build scripts and CI do not yet exist; documentation validation tooling is available. Use English for documentation, identifiers, commit messages and review; the planned UI supports Thai and English. Read [AGENTS.md](AGENTS.md), [requirements](docs/REQUIREMENTS.md), [engineering standards](docs/ENGINEERING_STANDARDS.md) and [testing strategy](docs/TESTING_STRATEGY.md).
 
 ## Prepare a change
 
@@ -65,5 +65,20 @@ If it appears independently, preserve its commits and working changes, review ov
 AGENTS/skills/docs edits and integrate the approved V2 checkpoint through a separately
 authorized normal change. Do not reset/rebase/rewrite 00.5 to fit the stack. After parent
 merges, review retargeting and ancestor-free diffs without force-pushing existing history.
-Chapter 00.5 scope itself remains to be defined; these instructions do not authorize
-application implementation. See [V2 guide](docs/AGENT_SKILLS.md).
+At initial V2 authoring, Chapter 00.5 scope was undefined. Its subsequent authorized
+scope is foundation consistency review, README, acceptance evidence and release preparation;
+application implementation remains out of scope. See [V2 guide](docs/AGENT_SKILLS.md).
+
+## Chapter 00 final integration proposal
+
+The [foundation review plan](docs/FOUNDATION_REVIEW.md) proposes one cumulative final PR
+from `feature/00.5-foundation-review` to `main`, preserving the complete ancestor chain
+with GitHub's **Create a merge commit** method. This is a proposed consolidation of the
+stacked reviews above, not an already-approved merge or a change to normal chapter work.
+All ancestor content must receive review; close any ancestor PRs as superseded only after
+successful integration. Do not merge those ancestors separately after consolidation.
+If independent PR approvals are required, retain the ancestor-first alternative described
+in the plan. Neither route uses squash/rebase merging or rewrites feature history.
+Commit/push/PR publication, final merge and the later `chapter-00` tag require applicable
+human approval. Main protection and allowed merge methods must be checked before choosing
+the route; do not disable protection to accommodate it.

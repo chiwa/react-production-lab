@@ -4,7 +4,7 @@ Status: proposed target, not implemented. This document refines [requirements](.
 
 ## Scope and boundaries
 
-One authenticated product-management workspace, one Spring Boot modular monolith, synthetic data. Separate deployment of Keycloak, database and brokers does not turn domain modules into microservices. The future monorepo layout is `frontend/`, `backend/`, `infrastructure/`, `tests/`, `docs/`, `.agents/skills/` and `.github/workflows/`; only documentation exists today.
+One authenticated product-management workspace, one Spring Boot modular monolith, synthetic data. Separate deployment of Keycloak, database and brokers does not turn domain modules into microservices. The future monorepo layout is `frontend/`, `backend/`, `infrastructure/`, `tests/`, `docs/`, `.agents/skills/` and `.github/workflows/`; documentation, agent resources and documentation-validation tooling exist today; application directories remain planned.
 
 All nodes below represent planned components. Dashed links are operational traffic.
 

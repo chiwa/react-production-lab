@@ -1,6 +1,6 @@
 # Technology Stack — Chapter 00.3
 
-Status: proposed architecture, documentation only. No application, infrastructure, tests or CI are implemented. Reviewed against official documentation on **2026-12-17**; source compatibility is not a successful build or integration test.
+Status: proposed architecture, documentation only. No application, infrastructure, application tests or CI are implemented. Documentation validators and their tests exist under [tools/docs](../tools/docs/README.md). Reviewed against official documentation on **2026-12-17**; source compatibility is not a successful build or integration test.
 
 Baseline: [requirements](REQUIREMENTS.md), [roadmap](ROADMAP.md). See [feature coverage](FEATURE_MATRIX.md), [system](architecture/SYSTEM_ARCHITECTURE.md), [security](architecture/SECURITY_ARCHITECTURE.md) and [UI](architecture/UI_DESIGN.md).
 

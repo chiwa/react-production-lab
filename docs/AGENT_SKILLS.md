@@ -16,12 +16,13 @@ metadata; focused SKILL.md instructions point to resources only where needed. Th
 workflow sections are local conventions, not an upstream required schema. This applies
 the specification; it does not claim an upstream skills-ref certification run.
 
-Codex supports explicit skill selection and repository skill discovery. This session's
-provided catalog already lists the original twelve repo skills at `.agents/skills/`.
-The two added skills, ci-release and observability-performance, have not been observed
-in a refreshed catalog. Manual loading by explicit name plus path is the verified
-fallback here: read that SKILL.md before using its workflow. Automatic hot discovery of
-the additions is unverified. No global installation, invocation restriction or config
+Historical V2 authoring observation (2026-12-17): the then-active integration supported
+explicit skill selection and repository skill discovery. That session's
+provided catalog listed the original twelve repo skills at `.agents/skills/`.
+The two added skills, ci-release and observability-performance, were not observed
+in a refreshed catalog. Manual loading by explicit name plus path was the verified
+fallback: read that SKILL.md before using its workflow. Automatic hot discovery of
+the additions remained unverified. No global installation, invocation restriction or config
 change is needed. Source behavior is described in [OpenAI Build skills](https://learn.chatgpt.com/docs/build-skills).
 
 Each skill states trigger/nontrigger boundaries, primary/supporting composition, minimal
@@ -115,7 +116,7 @@ and integrate the approved V2 checkpoint in a separate authorized change; never 
 rebase or rewrite it merely to match this stack. Before ancestors merge, target parent
 branches for review; after merge, retarget and inspect ancestor-free diffs.
 
-The top-level roadmap does not yet define a 00.5 subchapter scope. These skill workflows
-can support its planning once V2 review is approved, but do not authorize an application
-skeleton or freeze that scope. Runtime/build/security/load acceptance and pending ADRs
-remain future work. Actual tooling checks and limitations are recorded in [PROGRESS](PROGRESS.md).
+At initial V2 authoring the roadmap did not define a 00.5 subchapter scope. The subsequent
+[foundation final review](FOUNDATION_REVIEW.md) defines documentation acceptance and release
+preparation within Chapter 00; it does not authorize an application skeleton.
+Runtime/build/security/load acceptance and pending ADRs remain future work. Actual tooling checks and limitations are recorded in [PROGRESS](PROGRESS.md).
