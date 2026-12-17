@@ -16,3 +16,14 @@ React, TypeScript, Vite, Tailwind CSS, shadcn/ui, TanStack Query, Zustand, React
 
 ## Status
 Initial repository bootstrap. Application features are planned, not implemented or verified yet. See the foundation pull request for requirements, roadmap and engineering standards.
+
+## Foundation documentation
+
+Java **21** is the application standard, recorded in [.java-version](.java-version); build/toolchain enforcement is planned for Chapter 01. Local IDE files are ignored and do not set the project baseline.
+
+- [Requirements](docs/REQUIREMENTS.md), [roadmap](docs/ROADMAP.md) and [feature matrix](docs/FEATURE_MATRIX.md).
+- [Technology stack](docs/TECH_STACK.md), [system](docs/architecture/SYSTEM_ARCHITECTURE.md), [security](docs/architecture/SECURITY_ARCHITECTURE.md) and [UI design](docs/architecture/UI_DESIGN.md).
+- [Engineering standards](docs/ENGINEERING_STANDARDS.md), [testing strategy](docs/TESTING_STRATEGY.md) and [progress/evidence](docs/PROGRESS.md).
+- [Contributing and stacked merge order](CONTRIBUTING.md), [security policy](SECURITY.md) and [agent instructions/skills](AGENTS.md).
+
+Chapter 00.3/00.4 documents are authored proposals pending human review and merge. Standards and skill files do not imply implemented application features, tests or CI.

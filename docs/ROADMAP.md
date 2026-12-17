@@ -50,7 +50,7 @@ Testing is continuous: chapters add unit, component, integration and acceptance 
 
 ## Workflow
 1. Review requirements and relevant ADRs; write chapter scope, design and acceptance checks.
-2. Branch from reviewed main (feature/NN-short-name); define AI-agent task boundaries.
+2. Branch from reviewed main (feature/NN-short-name); define AI-agent task boundaries. The explicit foundation dependency exception and ancestor-first stacked merge order are documented in [CONTRIBUTING](../CONTRIBUTING.md); record each parent/base and retarget after its parent merges.
 3. Implement a small vertical slice, tests and docs; record decisions and actual evidence.
 4. Run relevant checks and submit PR with risk, test evidence, AI assistance and rollback notes.
 5. Human review, fix findings, merge after gates pass and tag chapter-NN only after merge; update progress and feature coverage.
@@ -58,3 +58,5 @@ Testing is continuous: chapters add unit, component, integration and acceptance 
 
 ## Planning assumptions
 The roadmap contains 31 chapters including foundation. Sequence is dependency-driven, not a promised calendar schedule. Exact tool versions and transport/security decisions require ADRs. Proposed performance targets are laboratory targets from REQUIREMENTS.md, not measured results. Infrastructure and security gates should be introduced incrementally and tested from the first relevant slice.
+
+Chapter 00.4 [engineering standards](ENGINEERING_STANDARDS.md), [testing strategy](TESTING_STRATEGY.md), [agent instructions](../AGENTS.md) and [progress ledger](PROGRESS.md) define preparation/review rules; their presence does not complete Chapter 00 or implement CI.

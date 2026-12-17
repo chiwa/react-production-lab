@@ -1,6 +1,6 @@
 # Feature Matrix — Chapter 00.3
 
-Status: design proposal, documentation only. **Every runtime capability below is planned; none is implemented or runtime-verified.** Requirements/roadmap and the five Chapter 00.3 documents describe a target architecture. Engineering standards, testing strategy, agent skills and progress documentation are planned for Chapter 00.4. No application directories, dependency manifests, application test reports or workflows exist at this review.
+Status: design proposal, documentation only. **Every runtime capability below is planned; none is implemented or runtime-verified.** Requirements/roadmap and the five Chapter 00.3 documents describe a target architecture. Chapter 00.4 adds authored standards and skills; see [engineering standards](ENGINEERING_STANDARDS.md), [testing strategy](TESTING_STRATEGY.md) and [progress](PROGRESS.md). No application directories, dependency manifests, application test reports or workflows exist at this review.
 
 This matrix refines [Master Requirements](REQUIREMENTS.md) and preserves the chapter ownership in [Roadmap](ROADMAP.md). Acceptance statements below are future checks, not reported results. Design references: [Stack](TECH_STACK.md), [System](architecture/SYSTEM_ARCHITECTURE.md), [Security](architecture/SECURITY_ARCHITECTURE.md), [UI](architecture/UI_DESIGN.md).
 
@@ -42,7 +42,7 @@ This matrix refines [Master Requirements](REQUIREMENTS.md) and preserves the cha
 | NFR-07 | H2 demo/PostgreSQL persistent Compose profiles — Stack, System | 01–02,30 | New-machine startup/reset, migration/restart, image/tool pins and synthetic identity setup instructions. |
 | NFR-08 | Vitest/RTL, JUnit/Mockito, Testcontainers, Robot, k6/ZAP — Stack | Continuous; 27–29 consolidate | Genuine CI reports for API/UI/integration/security/load; isolated data and separate multi-user contexts. |
 | NFR-09 | Chapter branch/PR, required gates, review, tags/rollback — System | 03,30; each chapter | CI run + human review, main protection where supported, tag after merge and release/rollback drill. |
-| NFR-10 | Human-approved design/security, agent rules, honest evidence — Stack | 00; continuous | Future AGENTS.md/scoped skills, AI disclosure and documented gaps; no fabricated pass/approval claims. |
+| NFR-10 | Human-approved design/security, agent rules, honest evidence — Stack | 00; continuous | AGENTS.md/scoped skills authored in 00.4; human approval and runtime governance evidence pending. AI disclosure/gaps required; no fabricated pass/approval claims. |
 
 ## React engineering coverage
 
@@ -70,7 +70,7 @@ All entries are planned. [UI design](architecture/UI_DESIGN.md) assigns state ow
 
 ## Chapter 00.3 documentation review evidence — 2026-12-17
 
-Historical evidence from the pre-publication 00.3 review snapshot. Statements about uncommitted or unchanged files below refer to that earlier snapshot, not the publication commit. Chapter 00.3 now also includes the review corrections: root ignore rules and the Java 21 version hint. Foundation → architecture → standards is the intended ancestor-first merge order; no main merge is performed.
+Historical evidence for the pre-publication 00.3 review snapshot; subsequent 00.4 edits, commit boundaries and checks are recorded in [PROGRESS](PROGRESS.md). Statements about uncommitted or unchanged files below refer to that earlier snapshot, not the published branches.
 
 - All relative Markdown links in the five new files resolve; fenced blocks are balanced and each FR-01–20 / NFR-01–10 traceability row occurs exactly once.
 - All six diagrams passed Mermaid 11.17.2 syntax parsing using temporary validation tools outside the repository. This is a syntax check, not a visual rendering review or runtime test.

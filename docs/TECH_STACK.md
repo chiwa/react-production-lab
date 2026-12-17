@@ -8,7 +8,7 @@ Baseline: [requirements](REQUIREMENTS.md), [roadmap](ROADMAP.md). See [feature c
 
 Versions below are candidate families, not installed dependencies or claims of perpetual support. Chapter 01 must select supported patch versions, capture the resolved dependency tree and commit lockfiles; Chapter 02 must pin image versions/digests and prove integration. Recheck upstream support and advisories at those gates. Never use floating `latest` tags in reproducible environments.
 
-Java **21** is the fixed application baseline, recorded in [.java-version](../.java-version). Maven/toolchain/CI/runtime enforcement remains a Chapter 01–02 gate. Machine-specific IDE settings are ignored and preserved. Engineering standards and branch workflow documentation are planned for Chapter 00.4.
+Java **21** is a fixed application baseline, not a candidate to replace with the local IDE JDK. [.java-version](../.java-version) and [engineering standards](ENGINEERING_STANDARDS.md) define the project standard; Maven/toolchain/CI/runtime enforcement remains a Chapter 01–02 gate. Machine-specific IDE settings are ignored and preserved.
 
 | Layer | Proposed selection | Compatibility evidence and remaining gate | Requirements / chapters |
 |---|---|---|---|
